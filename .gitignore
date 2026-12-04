@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+build/
+dist/
+
+# Large raw data: fetched and checksum-verified by experiments/download_data.py
+data/raw/metropt3/*
+data/raw/metropt2/*
+!data/raw/metropt3/.gitkeep
+!data/raw/metropt2/.gitkeep
+
+# Run logs
+logs/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/

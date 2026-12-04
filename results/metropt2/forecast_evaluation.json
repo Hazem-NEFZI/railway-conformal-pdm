@@ -1,0 +1,109 @@
+{
+ "dataset": "metropt2",
+ "alpha": 0.1,
+ "horizon_minutes": 30,
+ "point_forecast": {
+  "rmse": 2.1123938502264337,
+  "mae": 1.5382979715131382,
+  "rmse_persistence": 2.3914784131755886,
+  "best_iteration": 231
+ },
+ "n_test": 8589,
+ "methods": {
+  "Static split CP": {
+   "n": 8589,
+   "coverage": 0.9613459075561765,
+   "coverage_ci95": [
+    0.9570514124600249,
+    0.9653236845639678
+   ],
+   "mean_width": 8.746573381258655,
+   "median_width": 8.746573381258656,
+   "frac_infinite": 0.0,
+   "interval_score": 10.11139210699608,
+   "interval_score_finite": 10.11139210699608,
+   "weekly_coverage_min": 0.8820754716981132,
+   "weekly_coverage_max": 0.987152034261242,
+   "frac_weeks_below_0.8": 0.0,
+   "coverage_normal": 0.9721478958890781,
+   "coverage_failures": 0.7193460490463215,
+   "long_run_error": 0.03865409244382345
+  },
+  "Rolling split CP (1 week)": {
+   "n": 8589,
+   "coverage": 0.9063918966119455,
+   "coverage_ci95": [
+    0.9000348806904691,
+    0.9124716515199892
+   ],
+   "mean_width": 6.710234934984988,
+   "median_width": 6.36433967184341,
+   "frac_infinite": 0.0,
+   "interval_score": 9.282244207546027,
+   "interval_score_finite": 9.282244207546027,
+   "weekly_coverage_min": 0.8466981132075472,
+   "weekly_coverage_max": 0.9586956521739131,
+   "frac_weeks_below_0.8": 0.0,
+   "coverage_normal": 0.91790318657261,
+   "coverage_failures": 0.6485013623978202,
+   "long_run_error": 0.09360810338805448
+  },
+  "NexCP (rho=0.999)": {
+   "n": 8589,
+   "coverage": 0.9126790080335313,
+   "coverage_ci95": [
+    0.9065095749860601,
+    0.9185667810045015
+   ],
+   "mean_width": 6.704275229994346,
+   "median_width": 6.554056668678982,
+   "frac_infinite": 0.0,
+   "interval_score": 9.1979199288127,
+   "interval_score_finite": 9.1979199288127,
+   "weekly_coverage_min": 0.8325471698113207,
+   "weekly_coverage_max": 0.9535714285714286,
+   "frac_weeks_below_0.8": 0.0,
+   "coverage_normal": 0.9252006810994892,
+   "coverage_failures": 0.6321525885558583,
+   "long_run_error": 0.0873209919664687
+  },
+  "ACI (gamma=0.005)": {
+   "n": 8589,
+   "coverage": 0.9005704971475142,
+   "coverage_ci95": [
+    0.894047347049629,
+    0.9068204469092266
+   ],
+   "mean_width": 6.658122652370411,
+   "median_width": 6.1885388628724485,
+   "frac_infinite": 0.0008149959250203749,
+   "interval_score": Infinity,
+   "interval_score_finite": 8.863467550850679,
+   "weekly_coverage_min": 0.8715203426124197,
+   "weekly_coverage_max": 0.9358695652173913,
+   "frac_weeks_below_0.8": 0.0,
+   "coverage_normal": 0.9024568231573826,
+   "coverage_failures": 0.8583106267029973,
+   "long_run_error": 0.09942950285248575
+  },
+  "Quantile tracker (lr=0.01)": {
+   "n": 8589,
+   "coverage": 0.9002212131796484,
+   "coverage_ci95": [
+    0.8936883127495129,
+    0.9064811565707831
+   ],
+   "mean_width": 6.632000284785288,
+   "median_width": 6.146292881971021,
+   "frac_infinite": 0.0,
+   "interval_score": 8.892171339798063,
+   "interval_score_finite": 8.892171339798063,
+   "weekly_coverage_min": 0.8795031055900621,
+   "weekly_coverage_max": 0.9239130434782609,
+   "frac_weeks_below_0.8": 0.0,
+   "coverage_normal": 0.9042811967891025,
+   "coverage_failures": 0.8092643051771117,
+   "long_run_error": 0.09977878682035157
+  }
+ }
+}

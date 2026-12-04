@@ -1,0 +1,5701 @@
+{
+ "dataset": "metropt2",
+ "n_windows": {
+  "train": 2548,
+  "cal": 1849,
+  "stream": 7368
+ },
+ "events": [
+  {
+   "label": "Air leak",
+   "start": "2022-06-04 10:19:24.300000",
+   "end": "2022-06-04 14:22:39.188000"
+  },
+  {
+   "label": "Oil leak",
+   "start": "2022-07-11 10:10:18.948000",
+   "end": "2022-07-14 10:22:08.046000"
+  }
+ ],
+ "config": {
+  "alphas": [
+   0.001,
+   0.01,
+   0.05
+  ],
+  "agg_k": 6,
+  "delay": "7 days 00:00:00",
+  "window": "28 days 00:00:00",
+  "report_lag": "1 days 00:00:00",
+  "exclusion_margin": "2 days 00:00:00",
+  "min_cal": "500",
+  "refresh": "0 days 06:00:00",
+  "normal_def": "outside [start-7 days 00:00:00, end+2 days 00:00:00]"
+ },
+ "detectors": {
+  "mahalanobis": {
+   "name": "Mahalanobis (Ledoit-Wolf)",
+   "rules": {
+    "0.001": {
+     "train-quantile (raw)": {
+      "window_far_normal": 0.002482811306340718,
+      "window_far_normal_without_failure_signature": 0.002482811306340718,
+      "monthly_far_normal": {
+       "2022-06": 0.003399258343634116,
+       "2022-07": 0.001
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 17,
+        "false_episodes_per_30d": 10.51696978376056
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 17,
+        "false_episodes_per_30d": 10.51696978376056
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-05 00:40:00",
+          "lead_time_hours": 153.50526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 13,
+        "false_episodes_per_30d": 8.042388658169841
+       }
+      }
+     },
+     "static CP (raw p)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "recalibrated CP (raw p)": {
+      "window_far_normal": 0.0028647822765469825,
+      "window_far_normal_without_failure_signature": 0.0028647822765469825,
+      "monthly_far_normal": {
+       "2022-06": 0.004326328800988875,
+       "2022-07": 0.0005
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 15,
+        "false_episodes_per_30d": 9.279679220965201
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 15,
+        "false_episodes_per_30d": 9.279679220965201
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-06 07:50:00",
+          "lead_time_hours": 122.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 13,
+        "false_episodes_per_30d": 8.042388658169841
+       }
+      }
+     },
+     "static CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "recalibrated CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "censored recal. CP (raw p)": {
+      "window_far_normal": 0.0028647822765469825,
+      "window_far_normal_without_failure_signature": 0.0028647822765469825,
+      "monthly_far_normal": {
+       "2022-06": 0.004326328800988875,
+       "2022-07": 0.0005
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 15,
+        "false_episodes_per_30d": 9.279679220965201
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 15,
+        "false_episodes_per_30d": 9.279679220965201
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-06 07:50:00",
+          "lead_time_hours": 122.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 13,
+        "false_episodes_per_30d": 8.042388658169841
+       }
+      }
+     },
+     "censored recal. CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     }
+    },
+    "0.01": {
+     "train-quantile (raw)": {
+      "window_far_normal": 0.10580595874713522,
+      "window_far_normal_without_failure_signature": 0.10580595874713522,
+      "monthly_far_normal": {
+       "2022-06": 0.130716934487021,
+       "2022-07": 0.0655
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 06:00:00",
+          "lead_time_hours": 4.323416666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 18:40:00",
+          "lead_time_hours": 15.505263333333334,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 106,
+        "false_episodes_per_30d": 65.5763998281541
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 06:00:00",
+          "lead_time_hours": 4.323416666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 13:40:00",
+          "lead_time_hours": 68.50526333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 100,
+        "false_episodes_per_30d": 61.864528139768005
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:10:00",
+          "lead_time_hours": 72.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 16:10:00",
+          "lead_time_hours": 162.00526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 90,
+        "false_episodes_per_30d": 55.678075325791205
+       }
+      }
+     },
+     "static CP (raw p)": {
+      "window_far_normal": 0.10122230710466004,
+      "window_far_normal_without_failure_signature": 0.10122230710466004,
+      "monthly_far_normal": {
+       "2022-06": 0.12484548825710753,
+       "2022-07": 0.063
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 06:00:00",
+          "lead_time_hours": 4.323416666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 20:40:00",
+          "lead_time_hours": 13.505263333333334,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 103,
+        "false_episodes_per_30d": 63.72046398396104
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 06:00:00",
+          "lead_time_hours": 4.323416666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 13:40:00",
+          "lead_time_hours": 68.50526333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 97,
+        "false_episodes_per_30d": 60.00859229557497
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:10:00",
+          "lead_time_hours": 72.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 16:10:00",
+          "lead_time_hours": 162.00526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 87,
+        "false_episodes_per_30d": 53.822139481598164
+       }
+      }
+     },
+     "recalibrated CP (raw p)": {
+      "window_far_normal": 0.05003819709702063,
+      "window_far_normal_without_failure_signature": 0.05003819709702063,
+      "monthly_far_normal": {
+       "2022-06": 0.07972805933250927,
+       "2022-07": 0.002
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 06:00:00",
+          "lead_time_hours": 4.323416666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 79,
+        "false_episodes_per_30d": 48.87297723041673
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 06:00:00",
+          "lead_time_hours": 4.323416666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 23:20:00",
+          "lead_time_hours": 58.83859666666667,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 78,
+        "false_episodes_per_30d": 48.25433194901905
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:10:00",
+          "lead_time_hours": 72.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 16:10:00",
+          "lead_time_hours": 162.00526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 71,
+        "false_episodes_per_30d": 43.92381497923528
+       }
+      }
+     },
+     "static CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "recalibrated CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "censored recal. CP (raw p)": {
+      "window_far_normal": 0.05003819709702063,
+      "window_far_normal_without_failure_signature": 0.05003819709702063,
+      "monthly_far_normal": {
+       "2022-06": 0.07972805933250927,
+       "2022-07": 0.002
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 06:00:00",
+          "lead_time_hours": 4.323416666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 79,
+        "false_episodes_per_30d": 48.87297723041673
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 06:00:00",
+          "lead_time_hours": 4.323416666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 23:20:00",
+          "lead_time_hours": 58.83859666666667,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 78,
+        "false_episodes_per_30d": 48.25433194901905
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:10:00",
+          "lead_time_hours": 72.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 16:10:00",
+          "lead_time_hours": 162.00526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 71,
+        "false_episodes_per_30d": 43.92381497923528
+       }
+      }
+     },
+     "censored recal. CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     }
+    },
+    "0.05": {
+     "train-quantile (raw)": {
+      "window_far_normal": 0.23204736440030557,
+      "window_far_normal_without_failure_signature": 0.23204736440030557,
+      "monthly_far_normal": {
+       "2022-06": 0.27441285537700866,
+       "2022-07": 0.1635
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:40:00",
+          "lead_time_hours": 10.65675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 10:30:00",
+          "lead_time_hours": 23.67193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 95,
+        "false_episodes_per_30d": 58.771301732779605
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:20:00",
+          "lead_time_hours": 71.99008333333333,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 10:40:00",
+          "lead_time_hours": 71.50526333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 81,
+        "false_episodes_per_30d": 50.11026779321208
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 00:20:00",
+          "lead_time_hours": 81.99008333333333,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 10:50:00",
+          "lead_time_hours": 167.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 67,
+        "false_episodes_per_30d": 41.449233853644564
+       }
+      }
+     },
+     "static CP (raw p)": {
+      "window_far_normal": 0.21237585943468296,
+      "window_far_normal_without_failure_signature": 0.21237585943468296,
+      "monthly_far_normal": {
+       "2022-06": 0.2530902348578492,
+       "2022-07": 0.1465
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:40:00",
+          "lead_time_hours": 10.65675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 10:30:00",
+          "lead_time_hours": 23.67193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 103,
+        "false_episodes_per_30d": 63.72046398396104
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 12:30:00",
+          "lead_time_hours": 69.82341666666666,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 10:40:00",
+          "lead_time_hours": 71.50526333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 92,
+        "false_episodes_per_30d": 56.91536588858657
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 00:20:00",
+          "lead_time_hours": 81.99008333333333,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 10:50:00",
+          "lead_time_hours": 167.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 75,
+        "false_episodes_per_30d": 46.398396104826006
+       }
+      }
+     },
+     "recalibrated CP (raw p)": {
+      "window_far_normal": 0.13770053475935828,
+      "window_far_normal_without_failure_signature": 0.13770053475935828,
+      "monthly_far_normal": {
+       "2022-06": 0.2042645241038319,
+       "2022-07": 0.03
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:40:00",
+          "lead_time_hours": 10.65675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 22:00:00",
+          "lead_time_hours": 12.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 87,
+        "false_episodes_per_30d": 53.822139481598164
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:20:00",
+          "lead_time_hours": 71.99008333333333,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 23:20:00",
+          "lead_time_hours": 58.83859666666667,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 79,
+        "false_episodes_per_30d": 48.87297723041673
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 00:20:00",
+          "lead_time_hours": 81.99008333333333,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 16:10:00",
+          "lead_time_hours": 162.00526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 68,
+        "false_episodes_per_30d": 42.06787913504224
+       }
+      }
+     },
+     "static CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.001145912910618793,
+      "window_far_normal_without_failure_signature": 0.001145912910618793,
+      "monthly_far_normal": {
+       "2022-06": 0.001854140914709518,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 4,
+        "false_episodes_per_30d": 2.47458112559072
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 4,
+        "false_episodes_per_30d": 2.47458112559072
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 4,
+        "false_episodes_per_30d": 2.47458112559072
+       }
+      }
+     },
+     "recalibrated CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.00019098548510313216,
+      "window_far_normal_without_failure_signature": 0.00019098548510313216,
+      "monthly_far_normal": {
+       "2022-06": 0.00030902348578491963,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 1,
+        "false_episodes_per_30d": 0.61864528139768
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 1,
+        "false_episodes_per_30d": 0.61864528139768
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 1,
+        "false_episodes_per_30d": 0.61864528139768
+       }
+      }
+     },
+     "censored recal. CP (raw p)": {
+      "window_far_normal": 0.13770053475935828,
+      "window_far_normal_without_failure_signature": 0.13770053475935828,
+      "monthly_far_normal": {
+       "2022-06": 0.2042645241038319,
+       "2022-07": 0.03
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:40:00",
+          "lead_time_hours": 10.65675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 22:00:00",
+          "lead_time_hours": 12.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 87,
+        "false_episodes_per_30d": 53.822139481598164
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:20:00",
+          "lead_time_hours": 71.99008333333333,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 23:20:00",
+          "lead_time_hours": 58.83859666666667,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 79,
+        "false_episodes_per_30d": 48.87297723041673
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 00:20:00",
+          "lead_time_hours": 81.99008333333333,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 16:10:00",
+          "lead_time_hours": 162.00526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 68,
+        "false_episodes_per_30d": 42.06787913504224
+       }
+      }
+     },
+     "censored recal. CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.00019098548510313216,
+      "window_far_normal_without_failure_signature": 0.00019098548510313216,
+      "monthly_far_normal": {
+       "2022-06": 0.00030902348578491963,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 1,
+        "false_episodes_per_30d": 0.61864528139768
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 1,
+        "false_episodes_per_30d": 0.61864528139768
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 1,
+        "false_episodes_per_30d": 0.61864528139768
+       }
+      }
+     }
+    }
+   },
+   "pvalue_uniformity_normal": {
+    "static": {
+     "frac_le_0.01": 0.10122230710466004,
+     "frac_le_0.05": 0.21237585943468296,
+     "mean": 0.40920457126339477
+    },
+    "recalibrated": {
+     "frac_le_0.01": 0.05003819709702063,
+     "frac_le_0.05": 0.13770053475935828,
+     "mean": 0.45862799064127496
+    },
+    "censored": {
+     "frac_le_0.01": 0.05003819709702063,
+     "frac_le_0.05": 0.13770053475935828,
+     "mean": 0.45862799064127496
+    }
+   },
+   "failure_signature_check": {
+    "signature": "duty > 0.9 (compressor loading > 90% of the 10-min window)",
+    "frac_signature_in_reported_failure_windows": 0.05714285714285714,
+    "frac_signature_in_normal_alarm_windows": null,
+    "frac_signature_in_normal_nonalarm_windows": 0.0,
+    "n_normal_alarm_windows": 0
+   },
+   "median_cal_size_recal": 3086.0,
+   "median_cal_size_censored": 3086.0,
+   "top_contributions_during_failures": {
+    "Pressure_switch_mean": 1857195.42,
+    "LPS_mean": 1433.87,
+    "Oil_temperature_mean": 897.39,
+    "load_starts": 197.11,
+    "TP3_mean": 124.24,
+    "Reservoirs_mean": 99.12
+   }
+  },
+  "iforest": {
+   "name": "Isolation Forest",
+   "rules": {
+    "0.001": {
+     "train-quantile (raw)": {
+      "window_far_normal": 0.0007639419404125286,
+      "window_far_normal_without_failure_signature": 0.0007639419404125286,
+      "monthly_far_normal": {
+       "2022-06": 0.0012360939431396785,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06666666666666667
+         }
+        ],
+        "false_alarm_episodes": 6,
+        "false_episodes_per_30d": 3.71187168838608
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06666666666666667
+         }
+        ],
+        "false_alarm_episodes": 6,
+        "false_episodes_per_30d": 3.71187168838608
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-07 17:30:00",
+          "lead_time_hours": 88.67193,
+          "alarm_fraction_during_event": 0.06666666666666667
+         }
+        ],
+        "false_alarm_episodes": 5,
+        "false_episodes_per_30d": 3.0932264069884
+       }
+      }
+     },
+     "static CP (raw p)": {
+      "window_far_normal": 0.0003819709702062643,
+      "window_far_normal_without_failure_signature": 0.0003819709702062643,
+      "monthly_far_normal": {
+       "2022-06": 0.0006180469715698393,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06111111111111111
+         }
+        ],
+        "false_alarm_episodes": 3,
+        "false_episodes_per_30d": 1.85593584419304
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06111111111111111
+         }
+        ],
+        "false_alarm_episodes": 3,
+        "false_episodes_per_30d": 1.85593584419304
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06111111111111111
+         }
+        ],
+        "false_alarm_episodes": 3,
+        "false_episodes_per_30d": 1.85593584419304
+       }
+      }
+     },
+     "recalibrated CP (raw p)": {
+      "window_far_normal": 0.0009549274255156608,
+      "window_far_normal_without_failure_signature": 0.0009549274255156608,
+      "monthly_far_normal": {
+       "2022-06": 0.0015451174289245982,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06388888888888888
+         }
+        ],
+        "false_alarm_episodes": 6,
+        "false_episodes_per_30d": 3.71187168838608
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06388888888888888
+         }
+        ],
+        "false_alarm_episodes": 6,
+        "false_episodes_per_30d": 3.71187168838608
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06388888888888888
+         }
+        ],
+        "false_alarm_episodes": 6,
+        "false_episodes_per_30d": 3.71187168838608
+       }
+      }
+     },
+     "static CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "recalibrated CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "censored recal. CP (raw p)": {
+      "window_far_normal": 0.0009549274255156608,
+      "window_far_normal_without_failure_signature": 0.0009549274255156608,
+      "monthly_far_normal": {
+       "2022-06": 0.0015451174289245982,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06388888888888888
+         }
+        ],
+        "false_alarm_episodes": 6,
+        "false_episodes_per_30d": 3.71187168838608
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06388888888888888
+         }
+        ],
+        "false_alarm_episodes": 6,
+        "false_episodes_per_30d": 3.71187168838608
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 13:00:00",
+          "lead_time_hours": -2.82807,
+          "alarm_fraction_during_event": 0.06388888888888888
+         }
+        ],
+        "false_alarm_episodes": 6,
+        "false_episodes_per_30d": 3.71187168838608
+       }
+      }
+     },
+     "censored recal. CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     }
+    },
+    "0.01": {
+     "train-quantile (raw)": {
+      "window_far_normal": 0.008403361344537815,
+      "window_far_normal_without_failure_signature": 0.008403361344537815,
+      "monthly_far_normal": {
+       "2022-06": 0.010815822002472188,
+       "2022-07": 0.0045
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 20:50:00",
+          "lead_time_hours": 13.338596666666668,
+          "alarm_fraction_during_event": 0.30277777777777776
+         }
+        ],
+        "false_alarm_episodes": 43,
+        "false_episodes_per_30d": 26.601747100100244
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 10:50:00",
+          "lead_time_hours": -0.5099166666666667,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 22:00:00",
+          "lead_time_hours": 60.17193,
+          "alarm_fraction_during_event": 0.30277777777777776
+         }
+        ],
+        "false_alarm_episodes": 41,
+        "false_episodes_per_30d": 25.364456537304882
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 07:10:00",
+          "lead_time_hours": 75.15675,
+          "alarm_fraction_during_event": 0.88
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-05 00:40:00",
+          "lead_time_hours": 153.50526333333335,
+          "alarm_fraction_during_event": 0.30277777777777776
+         }
+        ],
+        "false_alarm_episodes": 35,
+        "false_episodes_per_30d": 21.6525848489188
+       }
+      }
+     },
+     "static CP (raw p)": {
+      "window_far_normal": 0.011841100076394193,
+      "window_far_normal_without_failure_signature": 0.011841100076394193,
+      "monthly_far_normal": {
+       "2022-06": 0.015142150803461063,
+       "2022-07": 0.0065
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:20:00",
+          "lead_time_hours": 1.9900833333333334,
+          "alarm_fraction_during_event": 0.92
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 20:50:00",
+          "lead_time_hours": 13.338596666666668,
+          "alarm_fraction_during_event": 0.37222222222222223
+         }
+        ],
+        "false_alarm_episodes": 51,
+        "false_episodes_per_30d": 31.550909351281685
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:20:00",
+          "lead_time_hours": 1.9900833333333334,
+          "alarm_fraction_during_event": 0.92
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 22:00:00",
+          "lead_time_hours": 60.17193,
+          "alarm_fraction_during_event": 0.37222222222222223
+         }
+        ],
+        "false_alarm_episodes": 49,
+        "false_episodes_per_30d": 30.313618788486323
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 07:10:00",
+          "lead_time_hours": 75.15675,
+          "alarm_fraction_during_event": 0.92
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-05 00:40:00",
+          "lead_time_hours": 153.50526333333335,
+          "alarm_fraction_during_event": 0.37222222222222223
+         }
+        ],
+        "false_alarm_episodes": 43,
+        "false_episodes_per_30d": 26.601747100100244
+       }
+      }
+     },
+     "recalibrated CP (raw p)": {
+      "window_far_normal": 0.01050420168067227,
+      "window_far_normal_without_failure_signature": 0.01050420168067227,
+      "monthly_far_normal": {
+       "2022-06": 0.0157601977750309,
+       "2022-07": 0.002
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:40:00",
+          "lead_time_hours": 10.65675,
+          "alarm_fraction_during_event": 0.92
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 20:50:00",
+          "lead_time_hours": 13.338596666666668,
+          "alarm_fraction_during_event": 0.28888888888888886
+         }
+        ],
+        "false_alarm_episodes": 48,
+        "false_episodes_per_30d": 29.69497350708864
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:40:00",
+          "lead_time_hours": 10.65675,
+          "alarm_fraction_during_event": 0.92
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 22:00:00",
+          "lead_time_hours": 60.17193,
+          "alarm_fraction_during_event": 0.28888888888888886
+         }
+        ],
+        "false_alarm_episodes": 46,
+        "false_episodes_per_30d": 28.457682944293285
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 07:10:00",
+          "lead_time_hours": 75.15675,
+          "alarm_fraction_during_event": 0.92
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-05 00:40:00",
+          "lead_time_hours": 153.50526333333335,
+          "alarm_fraction_during_event": 0.28888888888888886
+         }
+        ],
+        "false_alarm_episodes": 39,
+        "false_episodes_per_30d": 24.127165974509523
+       }
+      }
+     },
+     "static CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:30:00",
+          "lead_time_hours": -1.1765833333333333,
+          "alarm_fraction_during_event": 0.72
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 14:50:00",
+          "lead_time_hours": -4.661403333333333,
+          "alarm_fraction_during_event": 0.011111111111111112
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:30:00",
+          "lead_time_hours": -1.1765833333333333,
+          "alarm_fraction_during_event": 0.72
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 14:50:00",
+          "lead_time_hours": -4.661403333333333,
+          "alarm_fraction_during_event": 0.011111111111111112
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:30:00",
+          "lead_time_hours": -1.1765833333333333,
+          "alarm_fraction_during_event": 0.72
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 14:50:00",
+          "lead_time_hours": -4.661403333333333,
+          "alarm_fraction_during_event": 0.011111111111111112
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "recalibrated CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:30:00",
+          "lead_time_hours": -1.1765833333333333,
+          "alarm_fraction_during_event": 0.72
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 14:50:00",
+          "lead_time_hours": -4.661403333333333,
+          "alarm_fraction_during_event": 0.005555555555555556
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:30:00",
+          "lead_time_hours": -1.1765833333333333,
+          "alarm_fraction_during_event": 0.72
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 14:50:00",
+          "lead_time_hours": -4.661403333333333,
+          "alarm_fraction_during_event": 0.005555555555555556
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:30:00",
+          "lead_time_hours": -1.1765833333333333,
+          "alarm_fraction_during_event": 0.72
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 14:50:00",
+          "lead_time_hours": -4.661403333333333,
+          "alarm_fraction_during_event": 0.005555555555555556
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "censored recal. CP (raw p)": {
+      "window_far_normal": 0.01050420168067227,
+      "window_far_normal_without_failure_signature": 0.01050420168067227,
+      "monthly_far_normal": {
+       "2022-06": 0.0157601977750309,
+       "2022-07": 0.002
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:40:00",
+          "lead_time_hours": 10.65675,
+          "alarm_fraction_during_event": 0.92
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 20:50:00",
+          "lead_time_hours": 13.338596666666668,
+          "alarm_fraction_during_event": 0.28888888888888886
+         }
+        ],
+        "false_alarm_episodes": 48,
+        "false_episodes_per_30d": 29.69497350708864
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:40:00",
+          "lead_time_hours": 10.65675,
+          "alarm_fraction_during_event": 0.92
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 22:00:00",
+          "lead_time_hours": 60.17193,
+          "alarm_fraction_during_event": 0.28888888888888886
+         }
+        ],
+        "false_alarm_episodes": 46,
+        "false_episodes_per_30d": 28.457682944293285
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 07:10:00",
+          "lead_time_hours": 75.15675,
+          "alarm_fraction_during_event": 0.92
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-05 00:40:00",
+          "lead_time_hours": 153.50526333333335,
+          "alarm_fraction_during_event": 0.28888888888888886
+         }
+        ],
+        "false_alarm_episodes": 39,
+        "false_episodes_per_30d": 24.127165974509523
+       }
+      }
+     },
+     "censored recal. CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:30:00",
+          "lead_time_hours": -1.1765833333333333,
+          "alarm_fraction_during_event": 0.72
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 14:50:00",
+          "lead_time_hours": -4.661403333333333,
+          "alarm_fraction_during_event": 0.005555555555555556
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:30:00",
+          "lead_time_hours": -1.1765833333333333,
+          "alarm_fraction_during_event": 0.72
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 14:50:00",
+          "lead_time_hours": -4.661403333333333,
+          "alarm_fraction_during_event": 0.005555555555555556
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:30:00",
+          "lead_time_hours": -1.1765833333333333,
+          "alarm_fraction_during_event": 0.72
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 14:50:00",
+          "lead_time_hours": -4.661403333333333,
+          "alarm_fraction_during_event": 0.005555555555555556
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     }
+    },
+    "0.05": {
+     "train-quantile (raw)": {
+      "window_far_normal": 0.06417112299465241,
+      "window_far_normal_without_failure_signature": 0.06417112299465241,
+      "monthly_far_normal": {
+       "2022-06": 0.07787391841779975,
+       "2022-07": 0.042
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:30:00",
+          "lead_time_hours": 10.823416666666667,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 12:30:00",
+          "lead_time_hours": 21.67193,
+          "alarm_fraction_during_event": 0.8027777777777778
+         }
+        ],
+        "false_alarm_episodes": 180,
+        "false_episodes_per_30d": 111.35615065158241
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 12:30:00",
+          "lead_time_hours": 69.82341666666666,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 20:50:00",
+          "lead_time_hours": 61.33859666666667,
+          "alarm_fraction_during_event": 0.8027777777777778
+         }
+        ],
+        "false_alarm_episodes": 170,
+        "false_episodes_per_30d": 105.16969783760561
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 00:20:00",
+          "lead_time_hours": 81.99008333333333,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 12:20:00",
+          "lead_time_hours": 165.83859666666666,
+          "alarm_fraction_during_event": 0.8027777777777778
+         }
+        ],
+        "false_alarm_episodes": 153,
+        "false_episodes_per_30d": 94.65272805384504
+       }
+      }
+     },
+     "static CP (raw p)": {
+      "window_far_normal": 0.061879297173414824,
+      "window_far_normal_without_failure_signature": 0.061879297173414824,
+      "monthly_far_normal": {
+       "2022-06": 0.07478368355995056,
+       "2022-07": 0.041
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:30:00",
+          "lead_time_hours": 10.823416666666667,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 12:30:00",
+          "lead_time_hours": 21.67193,
+          "alarm_fraction_during_event": 0.7972222222222223
+         }
+        ],
+        "false_alarm_episodes": 176,
+        "false_episodes_per_30d": 108.8815695259917
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 12:30:00",
+          "lead_time_hours": 69.82341666666666,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 20:50:00",
+          "lead_time_hours": 61.33859666666667,
+          "alarm_fraction_during_event": 0.7972222222222223
+         }
+        ],
+        "false_alarm_episodes": 167,
+        "false_episodes_per_30d": 103.31376199341257
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 00:20:00",
+          "lead_time_hours": 81.99008333333333,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 12:20:00",
+          "lead_time_hours": 165.83859666666666,
+          "alarm_fraction_during_event": 0.7972222222222223
+         }
+        ],
+        "false_alarm_episodes": 149,
+        "false_episodes_per_30d": 92.17814692825432
+       }
+      }
+     },
+     "recalibrated CP (raw p)": {
+      "window_far_normal": 0.057868601986249046,
+      "window_far_normal_without_failure_signature": 0.057868601986249046,
+      "monthly_far_normal": {
+       "2022-06": 0.07323856613102596,
+       "2022-07": 0.033
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:30:00",
+          "lead_time_hours": 10.823416666666667,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 18:40:00",
+          "lead_time_hours": 15.505263333333334,
+          "alarm_fraction_during_event": 0.6944444444444444
+         }
+        ],
+        "false_alarm_episodes": 159,
+        "false_episodes_per_30d": 98.36459974223114
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 12:30:00",
+          "lead_time_hours": 69.82341666666666,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 20:50:00",
+          "lead_time_hours": 61.33859666666667,
+          "alarm_fraction_during_event": 0.6944444444444444
+         }
+        ],
+        "false_alarm_episodes": 152,
+        "false_episodes_per_30d": 94.03408277244738
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 00:20:00",
+          "lead_time_hours": 81.99008333333333,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 16:50:00",
+          "lead_time_hours": 161.33859666666666,
+          "alarm_fraction_during_event": 0.6944444444444444
+         }
+        ],
+        "false_alarm_episodes": 137,
+        "false_episodes_per_30d": 84.75440355148217
+       }
+      }
+     },
+     "static CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:20:00",
+          "lead_time_hours": -1.0099166666666666,
+          "alarm_fraction_during_event": 0.76
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 12:40:00",
+          "lead_time_hours": -2.494736666666667,
+          "alarm_fraction_during_event": 0.3861111111111111
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:20:00",
+          "lead_time_hours": -1.0099166666666666,
+          "alarm_fraction_during_event": 0.76
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 12:40:00",
+          "lead_time_hours": -2.494736666666667,
+          "alarm_fraction_during_event": 0.3861111111111111
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:20:00",
+          "lead_time_hours": -1.0099166666666666,
+          "alarm_fraction_during_event": 0.76
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 12:40:00",
+          "lead_time_hours": -2.494736666666667,
+          "alarm_fraction_during_event": 0.3861111111111111
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "recalibrated CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:10:00",
+          "lead_time_hours": -0.84325,
+          "alarm_fraction_during_event": 0.8
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 12:40:00",
+          "lead_time_hours": -2.494736666666667,
+          "alarm_fraction_during_event": 0.25
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:10:00",
+          "lead_time_hours": -0.84325,
+          "alarm_fraction_during_event": 0.8
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 12:40:00",
+          "lead_time_hours": -2.494736666666667,
+          "alarm_fraction_during_event": 0.25
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:10:00",
+          "lead_time_hours": -0.84325,
+          "alarm_fraction_during_event": 0.8
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 12:40:00",
+          "lead_time_hours": -2.494736666666667,
+          "alarm_fraction_during_event": 0.25
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "censored recal. CP (raw p)": {
+      "window_far_normal": 0.057868601986249046,
+      "window_far_normal_without_failure_signature": 0.057868601986249046,
+      "monthly_far_normal": {
+       "2022-06": 0.07323856613102596,
+       "2022-07": 0.033
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-03 23:30:00",
+          "lead_time_hours": 10.823416666666667,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 18:40:00",
+          "lead_time_hours": 15.505263333333334,
+          "alarm_fraction_during_event": 0.6944444444444444
+         }
+        ],
+        "false_alarm_episodes": 159,
+        "false_episodes_per_30d": 98.36459974223114
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 12:30:00",
+          "lead_time_hours": 69.82341666666666,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 20:50:00",
+          "lead_time_hours": 61.33859666666667,
+          "alarm_fraction_during_event": 0.6944444444444444
+         }
+        ],
+        "false_alarm_episodes": 152,
+        "false_episodes_per_30d": 94.03408277244738
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 00:20:00",
+          "lead_time_hours": 81.99008333333333,
+          "alarm_fraction_during_event": 0.96
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 16:50:00",
+          "lead_time_hours": 161.33859666666666,
+          "alarm_fraction_during_event": 0.6944444444444444
+         }
+        ],
+        "false_alarm_episodes": 137,
+        "false_episodes_per_30d": 84.75440355148217
+       }
+      }
+     },
+     "censored recal. CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:10:00",
+          "lead_time_hours": -0.84325,
+          "alarm_fraction_during_event": 0.8
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 12:40:00",
+          "lead_time_hours": -2.494736666666667,
+          "alarm_fraction_during_event": 0.25
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:10:00",
+          "lead_time_hours": -0.84325,
+          "alarm_fraction_during_event": 0.8
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 12:40:00",
+          "lead_time_hours": -2.494736666666667,
+          "alarm_fraction_during_event": 0.25
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 11:10:00",
+          "lead_time_hours": -0.84325,
+          "alarm_fraction_during_event": 0.8
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 12:40:00",
+          "lead_time_hours": -2.494736666666667,
+          "alarm_fraction_during_event": 0.25
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     }
+    }
+   },
+   "pvalue_uniformity_normal": {
+    "static": {
+     "frac_le_0.01": 0.011841100076394193,
+     "frac_le_0.05": 0.061879297173414824,
+     "mean": 0.4756978712861066
+    },
+    "recalibrated": {
+     "frac_le_0.01": 0.01050420168067227,
+     "frac_le_0.05": 0.057868601986249046,
+     "mean": 0.49149069574334164
+    },
+    "censored": {
+     "frac_le_0.01": 0.01050420168067227,
+     "frac_le_0.05": 0.057868601986249046,
+     "mean": 0.49149069574334164
+    }
+   },
+   "failure_signature_check": {
+    "signature": "duty > 0.9 (compressor loading > 90% of the 10-min window)",
+    "frac_signature_in_reported_failure_windows": 0.05714285714285714,
+    "frac_signature_in_normal_alarm_windows": null,
+    "frac_signature_in_normal_nonalarm_windows": 0.0,
+    "n_normal_alarm_windows": 0
+   },
+   "median_cal_size_recal": 3086.0,
+   "median_cal_size_censored": 3086.0
+  },
+  "autoencoder": {
+   "name": "Autoencoder",
+   "rules": {
+    "0.001": {
+     "train-quantile (raw)": {
+      "window_far_normal": 0.02119938884644767,
+      "window_far_normal_without_failure_signature": 0.02119938884644767,
+      "monthly_far_normal": {
+       "2022-06": 0.025030902348578493,
+       "2022-07": 0.015
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 68,
+        "false_episodes_per_30d": 42.06787913504224
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 68,
+        "false_episodes_per_30d": 42.06787913504224
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-05 00:40:00",
+          "lead_time_hours": 153.50526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 63,
+        "false_episodes_per_30d": 38.97465272805385
+       }
+      }
+     },
+     "static CP (raw p)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "recalibrated CP (raw p)": {
+      "window_far_normal": 0.002482811306340718,
+      "window_far_normal_without_failure_signature": 0.002482811306340718,
+      "monthly_far_normal": {
+       "2022-06": 0.0040173053152039555,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 11,
+        "false_episodes_per_30d": 6.805098095374481
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 11,
+        "false_episodes_per_30d": 6.805098095374481
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-06 07:50:00",
+          "lead_time_hours": 122.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 9,
+        "false_episodes_per_30d": 5.5678075325791205
+       }
+      }
+     },
+     "static CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 0,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "recalibrated CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "censored recal. CP (raw p)": {
+      "window_far_normal": 0.002482811306340718,
+      "window_far_normal_without_failure_signature": 0.002482811306340718,
+      "monthly_far_normal": {
+       "2022-06": 0.0040173053152039555,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 11,
+        "false_episodes_per_30d": 6.805098095374481
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 11,
+        "false_episodes_per_30d": 6.805098095374481
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-06 07:50:00",
+          "lead_time_hours": 122.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 9,
+        "false_episodes_per_30d": 5.5678075325791205
+       }
+      }
+     },
+     "censored recal. CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 1,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": false,
+          "first_alarm": null,
+          "lead_time_hours": null,
+          "alarm_fraction_during_event": 0.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     }
+    },
+    "0.01": {
+     "train-quantile (raw)": {
+      "window_far_normal": 0.13006111535523301,
+      "window_far_normal_without_failure_signature": 0.13006111535523301,
+      "monthly_far_normal": {
+       "2022-06": 0.1511124845488257,
+       "2022-07": 0.096
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 10:30:00",
+          "lead_time_hours": 23.67193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 99,
+        "false_episodes_per_30d": 61.24588285837032
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-02 17:30:00",
+          "lead_time_hours": 40.82341666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 13:40:00",
+          "lead_time_hours": 68.50526333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 94,
+        "false_episodes_per_30d": 58.15265645138192
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-02 17:30:00",
+          "lead_time_hours": 40.82341666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 10:50:00",
+          "lead_time_hours": 167.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 80,
+        "false_episodes_per_30d": 49.4916225118144
+       }
+      }
+     },
+     "static CP (raw p)": {
+      "window_far_normal": 0.11249045072574484,
+      "window_far_normal_without_failure_signature": 0.11249045072574484,
+      "monthly_far_normal": {
+       "2022-06": 0.12948084054388134,
+       "2022-07": 0.085
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 10:30:00",
+          "lead_time_hours": 23.67193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 106,
+        "false_episodes_per_30d": 65.5763998281541
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-02 17:30:00",
+          "lead_time_hours": 40.82341666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 13:40:00",
+          "lead_time_hours": 68.50526333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 101,
+        "false_episodes_per_30d": 62.48317342116568
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-02 17:30:00",
+          "lead_time_hours": 40.82341666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-05 00:40:00",
+          "lead_time_hours": 153.50526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 88,
+        "false_episodes_per_30d": 54.44078476299585
+       }
+      }
+     },
+     "recalibrated CP (raw p)": {
+      "window_far_normal": 0.05500381970970206,
+      "window_far_normal_without_failure_signature": 0.05500381970970206,
+      "monthly_far_normal": {
+       "2022-06": 0.08776266996291718,
+       "2022-07": 0.002
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 74,
+        "false_episodes_per_30d": 45.77975082342832
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-02 17:30:00",
+          "lead_time_hours": 40.82341666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 73,
+        "false_episodes_per_30d": 45.16110554203065
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-02 17:30:00",
+          "lead_time_hours": 40.82341666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-06 07:50:00",
+          "lead_time_hours": 122.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 70,
+        "false_episodes_per_30d": 43.3051696978376
+       }
+      }
+     },
+     "static CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "recalibrated CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "censored recal. CP (raw p)": {
+      "window_far_normal": 0.05500381970970206,
+      "window_far_normal_without_failure_signature": 0.05500381970970206,
+      "monthly_far_normal": {
+       "2022-06": 0.08776266996291718,
+       "2022-07": 0.002
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 74,
+        "false_episodes_per_30d": 45.77975082342832
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-02 17:30:00",
+          "lead_time_hours": 40.82341666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 08:10:00",
+          "lead_time_hours": 2.005263333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 73,
+        "false_episodes_per_30d": 45.16110554203065
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-02 17:30:00",
+          "lead_time_hours": 40.82341666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-06 07:50:00",
+          "lead_time_hours": 122.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 70,
+        "false_episodes_per_30d": 43.3051696978376
+       }
+      }
+     },
+     "censored recal. CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     }
+    },
+    "0.05": {
+     "train-quantile (raw)": {
+      "window_far_normal": 0.2679526355996944,
+      "window_far_normal_without_failure_signature": 0.2679526355996944,
+      "monthly_far_normal": {
+       "2022-06": 0.30438813349814586,
+       "2022-07": 0.209
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 10:30:00",
+          "lead_time_hours": 23.67193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 85,
+        "false_episodes_per_30d": 52.584848918802805
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 13:10:00",
+          "lead_time_hours": 69.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 10:40:00",
+          "lead_time_hours": 71.50526333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 75,
+        "false_episodes_per_30d": 46.398396104826006
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:10:00",
+          "lead_time_hours": 72.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 10:50:00",
+          "lead_time_hours": 167.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 65,
+        "false_episodes_per_30d": 40.211943290849206
+       }
+      }
+     },
+     "static CP (raw p)": {
+      "window_far_normal": 0.23548510313216195,
+      "window_far_normal_without_failure_signature": 0.23548510313216195,
+      "monthly_far_normal": {
+       "2022-06": 0.26668726823238564,
+       "2022-07": 0.185
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-10 10:30:00",
+          "lead_time_hours": 23.67193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 89,
+        "false_episodes_per_30d": 55.05943004439353
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 13:10:00",
+          "lead_time_hours": 69.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-08 11:40:00",
+          "lead_time_hours": 70.50526333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 79,
+        "false_episodes_per_30d": 48.87297723041673
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:10:00",
+          "lead_time_hours": 72.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-04 10:50:00",
+          "lead_time_hours": 167.33859666666666,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 67,
+        "false_episodes_per_30d": 41.449233853644564
+       }
+      }
+     },
+     "recalibrated CP (raw p)": {
+      "window_far_normal": 0.14648586707410235,
+      "window_far_normal_without_failure_signature": 0.14648586707410235,
+      "monthly_far_normal": {
+       "2022-06": 0.21106304079110014,
+       "2022-07": 0.042
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 07:00:00",
+          "lead_time_hours": 3.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 83,
+        "false_episodes_per_30d": 51.34755835600744
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 13:10:00",
+          "lead_time_hours": 69.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-09 22:10:00",
+          "lead_time_hours": 36.00526333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 74,
+        "false_episodes_per_30d": 45.77975082342832
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:10:00",
+          "lead_time_hours": 72.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-05 00:40:00",
+          "lead_time_hours": 153.50526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 68,
+        "false_episodes_per_30d": 42.06787913504224
+       }
+      }
+     },
+     "static CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.001145912910618793,
+      "window_far_normal_without_failure_signature": 0.001145912910618793,
+      "monthly_far_normal": {
+       "2022-06": 0.001854140914709518,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 5,
+        "false_episodes_per_30d": 3.0932264069884
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 5,
+        "false_episodes_per_30d": 3.0932264069884
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 5,
+        "false_episodes_per_30d": 3.0932264069884
+       }
+      }
+     },
+     "recalibrated CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     },
+     "censored recal. CP (raw p)": {
+      "window_far_normal": 0.14648586707410235,
+      "window_far_normal_without_failure_signature": 0.14648586707410235,
+      "monthly_far_normal": {
+       "2022-06": 0.21106304079110014,
+       "2022-07": 0.042
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 08:10:00",
+          "lead_time_hours": 2.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 07:00:00",
+          "lead_time_hours": 3.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 83,
+        "false_episodes_per_30d": 51.34755835600744
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 13:10:00",
+          "lead_time_hours": 69.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-09 22:10:00",
+          "lead_time_hours": 36.00526333333333,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 74,
+        "false_episodes_per_30d": 45.77975082342832
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-01 10:10:00",
+          "lead_time_hours": 72.15675,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-05 00:40:00",
+          "lead_time_hours": 153.50526333333335,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 68,
+        "false_episodes_per_30d": 42.06787913504224
+       }
+      }
+     },
+     "censored recal. CP (1h Vovk-Wang)": {
+      "window_far_normal": 0.0,
+      "window_far_normal_without_failure_signature": 0.0,
+      "monthly_far_normal": {
+       "2022-06": 0.0,
+       "2022-07": 0.0
+      },
+      "detection": {
+       "24h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "72h": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       },
+       "7d": {
+        "n_detected": 2,
+        "n_events": 2,
+        "events": [
+         {
+          "label": "Air leak",
+          "start": "2022-06-04 10:19:24.300000",
+          "end": "2022-06-04 14:22:39.188000",
+          "detected": true,
+          "first_alarm": "2022-06-04 09:00:00",
+          "lead_time_hours": 1.3234166666666667,
+          "alarm_fraction_during_event": 1.0
+         },
+         {
+          "label": "Oil leak",
+          "start": "2022-07-11 10:10:18.948000",
+          "end": "2022-07-14 10:22:08.046000",
+          "detected": true,
+          "first_alarm": "2022-07-11 09:00:00",
+          "lead_time_hours": 1.17193,
+          "alarm_fraction_during_event": 1.0
+         }
+        ],
+        "false_alarm_episodes": 0,
+        "false_episodes_per_30d": 0.0
+       }
+      }
+     }
+    }
+   },
+   "pvalue_uniformity_normal": {
+    "static": {
+     "frac_le_0.01": 0.11249045072574484,
+     "frac_le_0.05": 0.23548510313216195,
+     "mean": 0.3715812565812565
+    },
+    "recalibrated": {
+     "frac_le_0.01": 0.05500381970970206,
+     "frac_le_0.05": 0.14648586707410235,
+     "mean": 0.4407340834977091
+    },
+    "censored": {
+     "frac_le_0.01": 0.05500381970970206,
+     "frac_le_0.05": 0.14648586707410235,
+     "mean": 0.4407340834977091
+    }
+   },
+   "failure_signature_check": {
+    "signature": "duty > 0.9 (compressor loading > 90% of the 10-min window)",
+    "frac_signature_in_reported_failure_windows": 0.05714285714285714,
+    "frac_signature_in_normal_alarm_windows": null,
+    "frac_signature_in_normal_nonalarm_windows": 0.0,
+    "n_normal_alarm_windows": 0
+   },
+   "median_cal_size_recal": 3086.0,
+   "median_cal_size_censored": 3086.0
+  }
+ },
+ "unreported_signature_days": {}
+}
