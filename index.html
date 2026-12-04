@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railway Conformal Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap">
+<style>
+/* VOICE work: an engineering condition report, dense and exact
+   IDEA chart-recorder sheet of a maintenance depot: ink traces on ruled paper, red pen for failures
+   PICTURE the live RUL trace of one engine with its conformal band and guaranteed lower bound
+   COLOUR white paper, ink #10131a, prussian #0b4f8a for predictions, carmine #c1121f for failures and alarms
+   TYPE Literata for titles and figures, Inter for labels and data
+   LAYOUT finding + key figures across the top, then one band per question: chart wide, controls above, figures beside */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e6e8ec);--mute:light-dark(#5b6270,#9aa1ad);--rule:light-dark(#e3e6eb,#252a33);--grid:light-dark(#eef0f3,#1b1f27);--blue:light-dark(#0b4f8a,#6fa8e6);--band:light-dark(rgba(11,79,138,.16),rgba(111,168,230,.22));--red:light-dark(#c1121f,#ff6b72);--redbg:light-dark(rgba(193,18,31,.09),rgba(255,107,114,.13));--panel:light-dark(#f6f7f9,#151922)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);max-width:22ch}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:6px}
+p{margin:.4em 0;max-width:72ch}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--rule)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px;margin-top:26px}
+.kpi{border-top:2px solid var(--ink);padding-top:10px}
+.kpi .big{font-size:clamp(34px,4vw,44px);white-space:nowrap}
+.kpis.sm .big{font-size:clamp(26px,2.8vw,34px)}
+.kpi .big small{font-size:.5em;color:var(--mute);font-weight:500}
+.kpi p{font-size:14px;color:var(--mute);margin:4px 0 0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:13px 12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--blue);outline:none}
+@media(max-width:900px){nav{position:static}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:16px 0 12px}
+.ctl label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--mute);font-weight:500}
+select,input[type=number],button{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:6px;min-height:44px;padding:0 10px}
+button{cursor:pointer;font-weight:500}button:hover{border-color:var(--blue)}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+input[type=range]{accent-color:var(--blue);width:180px;min-height:44px}
+.val{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:stretch}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:380px}.fig.s{min-height:220px}.fig.xs{min-height:150px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:12px Inter,system-ui,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.side{background:var(--panel);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.side .big{font-size:clamp(40px,5vw,56px);color:var(--red)}
+.side dl{display:grid;grid-template-columns:auto auto;gap:6px 14px;margin:0;font-size:15px}
+.side dt{color:var(--mute)}.side dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.note{font-size:14px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:6px 0}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--blue)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:13px;border-bottom:1px solid var(--ink);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:12px;background:var(--grid);border-radius:2px;position:relative;min-width:120px}
+.bar b{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:2px}
+.bar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.bar.base b{background:var(--mute)}
+.ok{color:var(--blue);font-weight:600}.bad{color:var(--red);font-weight:600}
+.status{font-size:14px;color:var(--mute);min-height:1.5em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:24px}
+code{font-size:14px;overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:4px}
+pre{overflow-x:auto;background:var(--panel);padding:12px;border-radius:6px;font-size:14px}
+.drop{border:1px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:8px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+footer{padding:28px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}input[type=range]{width:140px}.fig{min-height:300px}}
+@media(prefers-reduced-motion:no-preference){.fig>svg{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<header class="band" style="border-top:0">
+ <div class="wrap">
+  <h1 id="title">Conformal calibration keeps its coverage promise where deep-learning uncertainty does not</h1>
+  <p class="lede">Remaining useful life of engines, false-alarm control on a real metro compressor, and drifting temperature forecasts. Every interval and alarm on this page is recomputed in your browser from the trained models' outputs on real data.</p>
+  <div class="kpis" id="kpis"><div class="kpi"><div class="big">…</div><p>Loading results</p></div></div>
+ </div>
+</header>
+<nav aria-label="Sections"><a href="#rul">Remaining life</a><a href="#coverage">Fleet coverage</a><a href="#alarms">Compressor alarms</a><a href="#forecast">Drifting forecasts</a><a href="#upload">Test your recording</a><a href="#method">Data and method</a></nav>
+
+<section class="band" id="rul"><div class="wrap">
+ <h2>A lower bound on remaining life that holds across the fleet</h2>
+ <p class="note">NASA C-MAPSS official test engines, 5-member CNN ensemble. The band covers the capped RUL; the red line is a one-sided bound on the true RUL.</p>
+ <div class="ctl">
+  <label>Fleet<select id="r-sub"></select></label>
+  <label>Test engine<select id="r-unit"></select></label>
+  <button id="r-prev" aria-label="Previous engine">‹</button><button id="r-next" aria-label="Next engine">›</button>
+  <label>Method<select id="r-meth"></select></label>
+  <label>Miscoverage α <span class="val" id="r-av"></span><input type="range" id="r-a" min="0.05" max="0.3" step="0.01" value="0.1"></label>
+ </div>
+ <div class="status" id="r-status"></div>
+ <div class="grid2">
+  <div><div class="fig"><svg id="r-fig" role="img" aria-label="RUL trajectory with conformal band"></svg></div>
+   <div class="legend"><span><i style="height:10px;background:var(--band)"></i>interval</span><span><i></i>predicted RUL</span><span><i style="background:var(--red)"></i>lower bound</span><span><i style="background:var(--ink)"></i>true RUL, capped at 125</span><span><i style="background:var(--mute);height:1px"></i>true RUL</span></div></div>
+  <aside class="side" aria-live="polite">
+   <div><div class="note">Survives at least</div><div class="big" id="r-lb">–</div><div class="note" id="r-lbn"></div></div>
+   <dl id="r-dl"></dl>
+   <p class="note" id="r-dec"></p>
+  </aside>
+ </div>
+</div></section>
+
+<section class="band" id="coverage"><div class="wrap">
+ <h2 id="c-h">Conformal bands hold their target on every fleet; Gaussian bands depend on the fleet</h2>
+ <p class="note">Same fleet and α as above. Coverage on the official NASA test set (last window of each engine). The red tick is the target 1 − α. The last column is the mean engine-averaged coverage over 200 random calibration re-splits at α = 0.10, the setting of the guarantee.</p>
+ <div class="scroll"><table id="c-tab"></table></div>
+ <div class="cols" style="margin-top:22px">
+  <div><h3 style="margin:0 0 4px;font-size:17px">Reliability: stated vs observed coverage</h3><div class="fig s"><svg id="c-rel" role="img" aria-label="Reliability curve"></svg></div><div class="legend" id="c-leg"></div></div>
+  <div><h3 style="margin:0 0 4px;font-size:17px">Lower bounds: safety vs life given up</h3><div class="scroll"><table id="c-low"></table></div><p class="note">Unused life is true RUL minus the bound, averaged over engines: the cost of the guarantee.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="alarms"><div class="wrap">
+ <h2>Alarms with a stated false-alarm rate on a metro air compressor</h2>
+ <p class="note">Air production unit of a Porto metro train (real data). 10-minute windows, detector trained on one healthy month, conformal p-values against the next month, combined over the last k windows by the Vovk–Wang rule. Red bands: failures reported by the operator.</p>
+ <div class="ctl">
+  <label>Dataset<select id="a-ds"><option value="metropt3">MetroPT-3 (2020)</option><option value="metropt2">MetroPT2 (2022)</option></select></label>
+  <label>Detector<select id="a-det"><option value="ma">Mahalanobis (Ledoit–Wolf)</option><option value="ae">Autoencoder</option><option value="if">Isolation Forest</option></select></label>
+  <label>Calibration<select id="a-mode"><option value="s">Static</option><option value="r">Recalibrated, delayed labels</option><option value="c">Recalibrated + alarm censoring</option></select></label>
+  <label>False-alarm level α<select id="a-a"><option>0.001</option><option>0.005</option><option selected>0.01</option><option>0.02</option><option>0.05</option></select></label>
+  <label>Windows combined k <span class="val" id="a-kv"></span><input type="range" id="a-k" min="1" max="18" step="1" value="6"></label>
+ </div>
+ <div class="status" id="a-status"></div>
+ <div class="kpis sm" id="a-kpi" style="margin:4px 0 14px"></div>
+ <div class="fig"><svg id="a-fig" role="img" aria-label="Aggregated p-values over time"></svg></div>
+ <div class="fig xs"><svg id="a-duty" role="img" aria-label="Compressor loading fraction"></svg></div>
+ <p class="note" id="a-warn"></p>
+ <div class="scroll"><table id="a-ev"></table></div>
+</div></section>
+
+<section class="band" id="forecast"><div class="wrap">
+ <h2>Online intervals follow the seasons; a fixed calibration does not</h2>
+ <p class="note">Compressor oil temperature 30 minutes ahead (LightGBM). Labels arrive 3 steps late, and every method uses only revealed errors.</p>
+ <div class="ctl">
+  <label>Dataset<select id="f-ds"><option value="metropt3">MetroPT-3 (2020)</option><option value="metropt2">MetroPT2 (2022)</option></select></label>
+  <label>Method<select id="f-m"><option value="aci">ACI</option><option value="qt">Quantile tracker</option><option value="roll">Rolling split CP</option><option value="static">Static split CP</option></select></label>
+  <label>Miscoverage α<select id="f-a"><option>0.05</option><option selected>0.1</option><option>0.2</option></select></label>
+  <label id="f-pl">Step size γ<select id="f-p"></select></label>
+  <label>Week shown <span class="val" id="f-wv"></span><input type="range" id="f-w" min="0" max="20" step="1" value="0"></label>
+ </div>
+ <div class="status" id="f-status"></div>
+ <div class="kpis sm" id="f-kpi" style="margin:4px 0 14px"></div>
+ <div class="fig"><svg id="f-fig" role="img" aria-label="Forecast interval for one week"></svg></div>
+ <div class="legend"><span><i style="height:10px;background:var(--band)"></i>interval</span><span><i></i>forecast</span><span><i style="background:var(--ink)"></i>observed</span><span><i style="background:var(--red);height:6px;width:6px;border-radius:3px"></i>miss</span></div>
+ <h3 style="margin:18px 0 4px;font-size:17px">Coverage week by week (dashed: target)</h3>
+ <div class="fig s"><svg id="f-wk" role="img" aria-label="Weekly coverage"></svg></div>
+</div></section>
+
+<section class="band" id="upload"><div class="wrap">
+ <h2>Score your own compressor recording</h2>
+ <p class="note">CSV with a <code>timestamp</code> column and the 15 MetroPT signals at any constant rate. Nothing is uploaded: the file is read and scored in this page with the exact Mahalanobis detector and calibration scores of the study.</p>
+ <div class="drop">
+  <input type="file" id="u-file" accept=".csv,text/csv" aria-label="Choose a CSV file">
+  <button id="u-sample">Use the real excerpt: air leak of 18 April 2020</button>
+  <label>Reference fleet<select id="u-ref"><option value="metropt3">MetroPT-3 (2020)</option><option value="metropt2">MetroPT2 (2022)</option></select></label>
+  <label>α<select id="u-a"><option>0.001</option><option selected>0.01</option><option>0.05</option></select></label>
+ </div>
+ <div class="status" id="u-status"></div>
+ <div class="fig s"><svg id="u-fig" role="img" aria-label="Aggregated p-values of the uploaded recording"></svg></div>
+ <div id="u-out"></div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap cols">
+ <div><h2>Guarantees</h2>
+  <p><b>Unit-level split CP.</b> Each calibration engine gets total weight 1 (weight 1/m on each of its m windows), the test point weight 1. If engines are exchangeable, a random window of a new engine is covered with probability ≥ 1 − α. Pooling windows ignores their dependence and has no such guarantee.</p>
+  <p><b>ACI with delayed labels.</b> For any sequence, long-run miscoverage is within (max(α₁, 1−α₁) + (d+1)γ) / (γ(T−d)) of α. With α₁ = α = 0.1, γ = 0.005, d = 3 and the 19,472 test steps of MetroPT-3, this is under 1 point.</p>
+  <p><b>Conformal p-values.</b> In normal operation P(p ≤ t) ≤ t, and 2 × the mean of k p-values is still a valid p-value under any dependence. The false-alarm rate is set by α, not tuned on failures.</p>
+ </div>
+ <div><h2>Data</h2>
+  <p><b>MetroPT-3</b>: 1,516,948 rows, Feb–Sep 2020, 10 s, 4 reported air leaks. <a href="https://doi.org/10.24432/C5VW3R">UCI 791</a>, CC BY 4.0.</p>
+  <p><b>MetroPT2</b>: 7,116,940 rows, Apr–Jul 2022, 1 Hz, air leak and oil leak. <a href="https://doi.org/10.5281/zenodo.7766691">Zenodo 7766691</a>, CC BY 4.0. Used only for validation with frozen settings.</p>
+  <p><b>C-MAPSS</b>: NASA turbofan run-to-failure simulation (public domain), the reference RUL benchmark. Simulated, not railway data.</p>
+ </div>
+ <div><h2>Limits</h2>
+  <p>No public real dataset of railway point machines or track circuits could be found; the methods are built for that setting (fleets, delayed labels, alarm budgets) and transfer unchanged.</p>
+  <p>The MetroPT-3 failure log is incomplete: on several unreported days the compressor ran almost continuously, the signature of a leak. Many "false" alarms fall there.</p>
+  <p>Run the full app, with training, uploads and more methods: <code>streamlit run app/Home.py</code></p>
+ </div>
+</div></section>
+<footer>Code, report and proofs: <a href="https://github.com/Hazem-NEFZI/railway-conformal-pdm">github.com/Hazem-NEFZI/railway-conformal-pdm</a>. Model outputs exported by <code>experiments/export_web.py</code>. Data © their authors under CC BY 4.0 (MetroPT) and public domain (C-MAPSS).</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=(x,d=1)=>Number.isFinite(x)?(100*x).toFixed(d)+' %':'–';
+const EPS=1e-9,DAY=864e5,HOUR=36e5;
+
+/* ---------- loading with progress ---------- */
+async function getText(url,st){
+  const r=await fetch(url);if(!r.ok)throw new Error(url+': '+r.status);
+  const rd=r.body.getReader();const parts=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(st)st.textContent=`Loading ${url.split('/').pop()}: ${(got/1e6).toFixed(1)} MB`;}
+  if(st)st.textContent='';return new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+}
+function csv(text){const L=text.trim().split(/\r?\n/);const h=L[0].split(',');const cols={};h.forEach(k=>cols[k]=new Array(L.length-1));
+  for(let i=1;i<L.length;i++){const v=L[i].split(',');for(let j=0;j<h.length;j++)cols[h[j]][i-1]=v[j];}return cols;}
+const num=a=>Float64Array.from(a,Number);
+function tparse(s){const m=/(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)(?::(\d\d)(\.\d+)?)?/.exec(s);if(!m)return NaN;return Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))+(m[7]?Math.round(parseFloat(m[7])*1000):0);}
+const fmtD=t=>{const d=new Date(t);return d.toISOString().slice(0,16).replace('T',' ');};
+const cache={};const load=(k,f)=>cache[k]||(cache[k]=f());
+
+/* ---------- conformal primitives (same rules as railcp) ---------- */
+function cqSorted(s,a){const n=s.length;if(!n)return Infinity;const k=Math.ceil((n+1)*(1-a)-EPS);return k>n?Infinity:s[Math.max(k,1)-1];}
+function prepW(scores,w){const idx=Array.from(scores.keys()).sort((i,j)=>scores[i]-scores[j]||i-j);const s=new Float64Array(idx.length),c=new Float64Array(idx.length);let acc=0;idx.forEach((i,k)=>{acc+=w?w[i]:1;s[k]=scores[i];c[k]=acc;});return{s,c,tot:acc};}
+function qW(P,a,tw=1){const tg=(1-a)*(P.tot+tw),thr=tg-EPS*Math.max(1,tg);let lo=0,hi=P.c.length;while(lo<hi){const m=(lo+hi)>>1;if(P.c[m]<thr)lo=m+1;else hi=m;}return lo>=P.s.length?Infinity:P.s[lo];}
+function zq(p){const a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155211525],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416],pl=.02425;let q,r;
+  if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+  q=p-.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+function wilson(k,n){if(!n)return[NaN,NaN];const z=1.959964,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[c-h,c+h];}
+
+/* ---------- SVG charts ---------- */
+const charts=[];
+function chart(svg,spec){const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const S=spec();svg.innerHTML=S?render(W,H,S):'';};const ro=new ResizeObserver(draw);ro.observe(svg);charts.push(draw);return draw;}
+function ticks(a,b,n){const st=Math.pow(10,Math.floor(Math.log10((b-a)/n||1)));const m=[1,2,2.5,5,10].find(f=>(b-a)/(st*f)<=n)||10;const s=st*m,o=[];for(let v=Math.ceil(a/s)*s;v<=b+1e-9;v+=s)o.push(+v.toFixed(10));return o;}
+function render(W,H,S){
+  const M={l:S.ml??46,r:14,t:10,b:S.xtime?26:30},w=W-M.l-M.r,h=H-M.t-M.b;
+  const lg=!!S.ylog,ty=v=>lg?Math.log10(Math.max(v,S.y0)):v,Y0=ty(S.y0),Y1=ty(S.y1);
+  const X=v=>M.l+(v-S.x0)/(S.x1-S.x0)*w,Yp=v=>M.t+h-(ty(Math.min(Math.max(v,S.y0),S.y1))-Y0)/(Y1-Y0)*h;
+  let o='';
+  // grid + axes
+  const yt=lg?Array.from({length:Math.round(Y1-Y0)+1},(_,i)=>Math.pow(10,Math.round(Y0)+i)):ticks(S.y0,S.y1,Math.max(2,Math.floor(h/45)));
+  yt.forEach(v=>{const y=Yp(v);o+=`<line x1="${M.l}" x2="${M.l+w}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${M.l-6}" y="${y+4}" text-anchor="end">${lg?(v<1?String(v):v):(S.yfmt?S.yfmt(v):v)}</text>`;});
+  let xt;if(S.xtime){const span=S.x1-S.x0;const st=span>120*DAY?30*DAY:span>40*DAY?14*DAY:span>10*DAY?7*DAY:span>3*DAY?DAY:6*HOUR;
+    if(st>=30*DAY){xt=[];const d=new Date(S.x0);let t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1);while(t<=S.x1){xt.push(t);const e=new Date(t);t=Date.UTC(e.getUTCFullYear(),e.getUTCMonth()+1,1);}}
+    else{xt=[];for(let t=Math.ceil(S.x0/st)*st;t<=S.x1;t+=st)xt.push(t);}
+    if(w<520)xt=xt.filter((_,i)=>i%2===0);
+    const mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    xt.forEach(t=>{const d=new Date(t),x=X(t);const lab=st>=30*DAY?mo[d.getUTCMonth()]:st>=DAY?`${d.getUTCDate()} ${mo[d.getUTCMonth()]}`:`${String(d.getUTCHours()).padStart(2,'0')}:00`;o+=`<line x1="${x}" x2="${x}" y1="${M.t}" y2="${M.t+h}" stroke="var(--grid)"/><text x="${x}" y="${H-8}" text-anchor="middle">${lab}</text>`;});}
+  else{xt=S.xticks||ticks(S.x0,S.x1,Math.max(2,Math.floor(w/80)));xt.forEach(v=>{const x=X(v);o+=`<text x="${x}" y="${H-10}" text-anchor="middle">${S.xfmt?S.xfmt(v):v}</text>`;});}
+  if(S.xlab)o+=`<text x="${M.l+w}" y="${H-10}" text-anchor="end">${S.xlab}</text>`;
+  if(S.ylab)o+=`<text x="${M.l+4}" y="${M.t+12}">${S.ylab}</text>`;
+  const pix=x=>Math.round(X(x));let labEnd=-1e9;
+  for(const L of S.layers){
+    if(L.t==='vband'){const a=Math.max(X(L.x0),M.l),b=Math.min(X(L.x1),M.l+w);if(b>=a){o+=`<rect x="${a}" y="${M.t}" width="${Math.max(b-a,2)}" height="${h}" fill="var(--redbg)"/>`;if(L.label&&b-a<w-60&&a+3>labEnd){o+=`<text x="${a+3}" y="${M.t+12}" style="fill:var(--red)">${esc(L.label)}</text>`;labEnd=a+3+7*String(L.label).length;}}}
+    else if(L.t==='hline'){const y=Yp(L.y);o+=`<line x1="${M.l}" x2="${M.l+w}" y1="${y}" y2="${y}" stroke="${L.c}" stroke-dasharray="5 4" stroke-width="1.5"/>`;}
+    else if(L.t==='area'){let up=[],dn=[],segs=[];const flush=()=>{if(up.length>1)segs.push(`M${up.join('L')}L${dn.reverse().join('L')}Z`);up=[];dn=[];};
+      let lastp=null,mn=0,mx=0,first=true;const n=L.x.length;
+      for(let i=0;i<n;i++){const lo=L.lo[i],hi=L.hi[i];if(L.gap&&i&&L.x[i]-L.x[i-1]>L.gap){flush();lastp=null;}if(!(hi>=lo)||Number.isNaN(lo)){flush();lastp=null;continue;}const p=pix(L.x[i]);const yl=Yp(Number.isFinite(lo)?lo:S.y0),yh=Yp(Number.isFinite(hi)?hi:S.y1);
+        if(p===lastp){mn=Math.max(mn,yl);mx=Math.min(mx,yh);up[up.length-1]=`${p},${mx}`;dn[dn.length-1]=`${p},${mn}`;}else{mn=yl;mx=yh;up.push(`${p},${yh}`);dn.push(`${p},${yl}`);lastp=p;}}
+      flush();o+=`<path d="${segs.join('')}" fill="var(--band)"/>`;}
+    else if(L.t==='line'){let d='',pen=false,lastp=null,lo=0,hi=0;const n=L.x.length;
+      for(let i=0;i<n;i++){const v=L.y[i];if(L.gap&&i&&L.x[i]-L.x[i-1]>L.gap){pen=false;lastp=null;}if(!Number.isFinite(v)){pen=false;lastp=null;continue;}const p=pix(L.x[i]),y=Yp(v);
+        if(p===lastp&&pen){if(y<hi||y>lo){lo=Math.max(lo,y);hi=Math.min(hi,y);d+=`L${p},${y}`;}continue;}
+        d+=(pen?'L':'M')+`${p},${y}`;pen=true;lastp=p;lo=hi=y;}
+      o+=`<path d="${d}" fill="none" stroke="${L.c}" stroke-width="${L.w||1.5}" ${L.dash?`stroke-dasharray="${L.dash}"`:''} stroke-linejoin="round"/>`;}
+    else if(L.t==='pts'){let d='';const r=L.r||2.2;for(let i=0;i<L.x.length;i++){const v=L.y[i];if(!Number.isFinite(v))continue;const x=X(L.x[i]),y=Yp(v);d+=`M${x-r},${y}a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0`;}o+=`<path d="${d}" fill="${L.c}"/>`;}
+    else if(L.t==='bars'){const bw=Math.max(2,w/L.x.length*.7);L.x.forEach((xv,i)=>{const v=L.y[i];if(!Number.isFinite(v))return;const x=X(xv)-bw/2,y=Yp(v),y0=Yp(S.y0);o+=`<rect x="${x}" y="${y}" width="${bw}" height="${Math.max(0,y0-y)}" fill="${L.cf?L.cf(v):L.c}"/>`;});}
+  }
+  o+=`<line x1="${M.l}" x2="${M.l+w}" y1="${M.t+h}" y2="${M.t+h}" stroke="var(--mute)"/>`;
+  return o;
+}
+
+/* ================= RUL ================= */
+let SUM=null;const RM=['Unit-level normalized CP','Unit-level CP','Split CP (pooled windows)','Deep ensemble (Gaussian)','MC dropout (Gaussian)'];
+async function cm(sub){return load('c'+sub,async()=>{const c=csv(await getText(`data/cmapss_${sub}.csv`,$('r-status')));
+  const n=c.s.length,D={u:num(c.u),c:num(c.c),y:num(c.y),r:num(c.r),mu:num(c.mu),sd:num(c.sd),mmu:num(c.mmu),msd:num(c.msd)};
+  const ci=[],ti=[];for(let i=0;i<n;i++)(c.s[i]==='c'?ci:ti).push(i);
+  const cnt=new Map();ci.forEach(i=>cnt.set(D.u[i],(cnt.get(D.u[i])||0)+1));const w=ci.map(i=>1/cnt.get(D.u[i]));
+  const pick=(f)=>ci.map(f);
+  const P={abs:prepW(pick(i=>Math.abs(D.y[i]-D.mu[i])),null),absU:prepW(pick(i=>Math.abs(D.y[i]-D.mu[i])),w),
+    nrmU:prepW(pick(i=>Math.abs(D.y[i]-D.mu[i])/Math.max(D.sd[i],1e-6)),w),
+    lo:prepW(pick(i=>D.mu[i]-D.r[i]),null),loU:prepW(pick(i=>D.mu[i]-D.r[i]),w),loN:prepW(pick(i=>(D.mu[i]-D.r[i])/Math.max(D.sd[i],1e-6)),w)};
+  const units=[...new Set(ti.map(i=>D.u[i]))].sort((a,b)=>a-b);const byU=new Map(units.map(u=>[u,[]]));ti.forEach(i=>byU.get(D.u[i]).push(i));
+  for(const a of byU.values())a.sort((i,j)=>D.c[i]-D.c[j]);
+  return{D,P,units,byU,last:units.map(u=>{const a=byU.get(u);return a[a.length-1];}),nCal:cnt.size};});}
+function intervals(M,m,a,idx){const{D,P}=M;const z2=zq(1-a/2),z1=zq(1-a);const lo=[],hi=[],lb=[];
+  let q,ql;if(m==='Split CP (pooled windows)'){q=qW(P.abs,a);ql=qW(P.lo,a);}else if(m==='Unit-level CP'){q=qW(P.absU,a);ql=qW(P.loU,a);}else if(m==='Unit-level normalized CP'){q=qW(P.nrmU,a);ql=qW(P.loN,a);}
+  for(const i of idx){const mu=D.mu[i],sd=Math.max(D.sd[i],1e-6);
+    if(m==='Deep ensemble (Gaussian)'){lo.push(mu-z2*D.sd[i]);hi.push(mu+z2*D.sd[i]);lb.push(mu-z1*D.sd[i]);}
+    else if(m==='MC dropout (Gaussian)'){lo.push(D.mmu[i]-z2*D.msd[i]);hi.push(D.mmu[i]+z2*D.msd[i]);lb.push(D.mmu[i]-z1*D.msd[i]);}
+    else if(m==='Unit-level normalized CP'){lo.push(mu-q*sd);hi.push(mu+q*sd);lb.push(mu-ql*sd);}
+    else{lo.push(mu-q);hi.push(mu+q);lb.push(mu-ql);}}
+  return{lo,hi,lb};}
+const R={sub:null,M:null,unit:null};
+$('r-meth').innerHTML=RM.map(m=>`<option>${esc(m)}</option>`).join('');
+const rA=()=>+$('r-a').value;
+const rDraw=chart($('r-fig'),()=>{if(!R.M)return null;const{D,byU}=R.M;const idx=byU.get(R.unit);if(!idx)return null;const a=rA(),m=$('r-meth').value;const I=intervals(R.M,m,a,idx);
+  const x=idx.map(i=>D.c[i]),ymax=Math.max(150,...idx.map(i=>D.r[i]))*1.05;
+  return{x0:Math.min(...x),x1:Math.max(...x),y0:0,y1:ymax,xlab:'cycle',ylab:'cycles',layers:[
+    {t:'area',x,lo:I.lo,hi:I.hi},{t:'line',x,y:idx.map(i=>D.r[i]),c:'var(--mute)',w:1},{t:'line',x,y:idx.map(i=>D.y[i]),c:'var(--ink)',dash:'6 4',w:1.6},
+    {t:'line',x,y:I.lb.map(v=>Math.max(v,0)),c:'var(--red)',dash:'2 3',w:2},{t:'line',x,y:idx.map(i=>D.mu[i]),c:'var(--blue)',w:2.2}]};});
+function rSide(){if(!R.M)return;const{D,byU}=R.M;const idx=byU.get(R.unit);const a=rA(),m=$('r-meth').value;const I=intervals(R.M,m,a,idx);const k=idx.length-1,i=idx[k];
+  const L=Math.max(0,I.lb[k]);const cov=idx.filter((j,t)=>D.y[j]>=I.lo[t]&&D.y[j]<=I.hi[t]).length/idx.length;
+  $('r-lb').textContent=Number.isFinite(L)?`${Math.floor(L)} cycles`:'0 cycles';
+  $('r-lbn').textContent=`with probability ≥ ${pct(1-a,0)} (fleet guarantee for CP methods)`;
+  $('r-dl').innerHTML=[['Cycles observed',D.c[i]],['Predicted RUL',D.mu[i].toFixed(0)],[`${pct(1-a,0)} interval`,`${Math.max(0,I.lo[k]).toFixed(0)} – ${Number.isFinite(I.hi[k])?I.hi[k].toFixed(0):'∞'}`],['True RUL (NASA)',D.r[i]],['Bound holds',D.r[i]>=I.lb[k]?'<span class="ok">yes</span>':'<span class="bad">no</span>'],['Band covers, all cycles',pct(cov,0)]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('r-dec').textContent=`Schedule the intervention on engine ${R.unit} before cycle ${D.c[i]+Math.floor(L)}. Coverage is guaranteed on average over engines, not for each engine.`;}
+async function rSub(){const sub=$('r-sub').value;R.M=await cm(sub);R.sub=sub;const{units,byU}=R.M;
+  const best=units.reduce((b,u)=>byU.get(u).length>byU.get(b).length?u:b,units[0]);
+  $('r-unit').innerHTML=units.map(u=>`<option value="${u}">${u} · ${byU.get(u).length} cycles</option>`).join('');$('r-unit').value=String(best);R.unit=best;rAll();}
+function rAll(){$('r-av').textContent=rA().toFixed(2);rDraw();rSide();cDraw();}
+$('r-sub').onchange=rSub;$('r-unit').onchange=()=>{R.unit=+$('r-unit').value;rDraw();rSide();};
+$('r-prev').onclick=()=>{const s=$('r-unit');s.selectedIndex=Math.max(0,s.selectedIndex-1);s.onchange();};
+$('r-next').onclick=()=>{const s=$('r-unit');s.selectedIndex=Math.min(s.options.length-1,s.selectedIndex+1);s.onchange();};
+$('r-meth').onchange=()=>{rDraw();rSide();};$('r-a').oninput=rAll;
+
+/* ================= coverage ================= */
+const COL=['var(--blue)','#2a9d8f','#7a5cc2','var(--mute)','#b07d2b'];
+function cTable(){if(!R.M)return;const{D,last}=R.M;const a=rA();const e3=SUM?.headline?.[R.sub]?.e3_two_sided||{},e3l=SUM?.headline?.[R.sub]?.e3_lower||{};
+  let rows='',low='';for(const m of RM){const I=intervals(R.M,m,a,last);let k=0,kl=0,wsum=0,wn=0,un=0,lsum=0;
+    last.forEach((i,t)=>{if(D.y[i]>=I.lo[t]&&D.y[i]<=I.hi[t])k++;if(D.r[i]>=I.lb[t])kl++;const wd=I.hi[t]-I.lo[t];if(Number.isFinite(wd)){wsum+=wd;wn++;}const L=Number.isFinite(I.lb[t])?Math.max(I.lb[t],0):0;lsum+=L;un+=D.r[i]-L;});
+    const n=last.length,c=k/n,ci=wilson(k,n),cl=kl/n,base=m.includes('Gaussian');const e=e3[m];
+    rows+=`<tr><td>${esc(m)}</td><td class="n ${Math.abs(c-(1-a))<=.05?'':'bad'}">${pct(c)}</td><td style="width:32%"><div class="bar ${base?'base':''}"><b style="width:${100*c}%"></b><s style="left:${100*(1-a)}%"></s></div></td><td class="n">${pct(ci[0],0)}–${pct(ci[1],0)}</td><td class="n">${wn?(wsum/wn).toFixed(1):'∞'}</td><td class="n">${e?pct(e.cov):'–'}</td></tr>`;
+    low+=`<tr><td>${esc(m)}</td><td class="n ${cl>=1-a-.05?'':'bad'}">${pct(cl)}</td><td class="n">${(lsum/n).toFixed(1)}</td><td class="n">${(un/n).toFixed(1)}</td><td class="n">${e3l[m]?pct(e3l[m].cov):'–'}</td></tr>`;}
+  $('c-tab').innerHTML=`<thead><tr><th>Method</th><th class="n">Coverage</th><th>target ${pct(1-a,0)}</th><th class="n">95% interval</th><th class="n">Mean width</th><th class="n">Re-splits, α=0.10</th></tr></thead><tbody>${rows}</tbody>`;
+  $('c-low').innerHTML=`<thead><tr><th>Method</th><th class="n">Bound holds</th><th class="n">Mean bound</th><th class="n">Unused life</th><th class="n">Re-splits</th></tr></thead><tbody>${low}</tbody>`;
+  $('c-leg').innerHTML=RM.map((m,i)=>`<span><i style="background:${COL[i]}"></i>${esc(m)}</span>`).join('');}
+const relDraw=chart($('c-rel'),()=>{if(!R.M)return null;const{D,last}=R.M;const g=[];for(let a=.05;a<=.501;a+=.05)g.push(+a.toFixed(2));
+  const L=RM.map((m,j)=>({t:'line',x:g.map(a=>1-a),y:g.map(a=>{const I=intervals(R.M,m,a,last);return last.filter((i,t)=>D.y[i]>=I.lo[t]&&D.y[i]<=I.hi[t]).length/last.length;}),c:COL[j],w:2}));
+  return{x0:.5,x1:.95,y0:.3,y1:1,xfmt:v=>Math.round(v*100)+'%',yfmt:v=>Math.round(v*100)+'%',xlab:'stated',ylab:'observed',layers:[{t:'line',x:[.5,.95],y:[.5,.95],c:'var(--ink)',dash:'4 4',w:1},...L]};});
+function cDraw(){cTable();relDraw();}
+
+/* ================= alarms ================= */
+async function am(ds){return load('a'+ds,async()=>{const c=csv(await getText(`data/anomaly_${ds}.csv`,$('a-status')));const o={t:Float64Array.from(c.t,tparse)};
+  for(const k of Object.keys(c))if(k!=='t')o[k]=num(c[k]);return o;});}
+function agg(p,k){const n=p.length,o=new Float64Array(n);let s=0;for(let i=0;i<n;i++){s+=p[i];if(i>=k)s-=p[i-k];o[i]=Math.min(1,2*s/Math.min(i+1,k));}return o;}
+function inEv(t,ev,b=0,a=0){return ev.some(e=>t>=e.s-b&&t<=e.e+a);}
+function evalAlarms(t,al,ev,hz){const out=[];let prev=null;for(const e of ev){const lo=prev!==null&&prev>=e.s-hz?prev:e.s-hz,strict=prev!==null&&prev>=e.s-hz;let first=null,inN=0,inA=0;
+    for(let i=0;i<t.length;i++){const ok=strict?t[i]>lo:t[i]>=lo;if(ok&&t[i]<=e.e&&al[i]&&first===null)first=t[i];if(t[i]>=e.s&&t[i]<=e.e){inN++;if(al[i])inA++;}}
+    prev=e.e;out.push({...e,first,lead:first===null?null:(e.s-first)/HOUR,frac:inN?inA/inN:null});}
+  const eps=[];for(let i=0;i<t.length;i++)if(al[i]){if(eps.length&&t[i]-eps[eps.length-1][1]<=2*HOUR)eps[eps.length-1][1]=t[i];else eps.push([t[i],t[i]]);}
+  const fe=eps.filter(([a,b])=>!ev.some(e=>b>=e.s-hz&&a<=e.e)).length;
+  const dt=[];for(let i=1;i<t.length;i++)dt.push(t[i]-t[i-1]);dt.sort((a,b)=>a-b);const step=dt.length?dt[dt.length>>1]:0;
+  let nn=0;for(let i=0;i<t.length;i++)if(!inEv(t[i],ev))nn++;return{events:out,fe,per30:fe/(nn*step/DAY)*30};}
+const A={};
+function evs(ds){return(SUM?.metro?.[ds]?.events||[]).map(e=>({s:tparse(e.start),e:tparse(e.end),label:e.label}));}
+function aCompute(){const ds=$('a-ds').value,D=cache['v'+ds];if(!D)return null;const k=+$('a-k').value,a=+$('a-a').value;const p=D[`${$('a-det').value}_${$('a-mode').value}`];const g=agg(p,k);const al=Array.from(g,v=>v<=a);
+  const ev=evs(ds);const nm=Array.from(D.t,t=>!inEv(t,ev,7*DAY,2*DAY));let nN=0,nA=0,sA=0;for(let i=0;i<al.length;i++)if(nm[i]){nN++;if(al[i]){nA++;if(D.duty[i]>.9)sA++;}}
+  return{D,g,al,ev,a,far:nA/nN,sig:nA?sA/nA:NaN,res:evalAlarms(D.t,al,ev,24*HOUR)};}
+const aDraw=chart($('a-fig'),()=>{const C=A.C;if(!C)return null;const t=Array.from(C.D.t);
+  return{x0:t[0],x1:t[t.length-1],y0:1e-4,y1:1,ylog:true,xtime:true,ylab:'combined p-value',layers:[...C.ev.map(e=>({t:'vband',x0:e.s,x1:e.e,label:e.label})),
+    {t:'line',x:t,y:Array.from(C.g,v=>Math.max(v,1e-4)),c:'var(--blue)',w:1,gap:31*60000},{t:'hline',y:C.a,c:'var(--red)'},{t:'pts',x:t.filter((_,i)=>C.al[i]),y:t.map((_,i)=>Math.max(C.g[i],1e-4)).filter((_,i)=>C.al[i]),c:'var(--red)',r:1.8}]};});
+const dDraw=chart($('a-duty'),()=>{const C=A.C;if(!C)return null;const t=Array.from(C.D.t);return{x0:t[0],x1:t[t.length-1],y0:0,y1:1,xtime:true,ylab:'compressor loading fraction',yfmt:v=>v,layers:[...C.ev.map(e=>({t:'vband',x0:e.s,x1:e.e})),{t:'line',x:t,y:Array.from(C.D.duty),c:'var(--ink)',w:1,gap:31*60000}]};});
+async function aAll(){const ds=$('a-ds').value;$('a-kv').textContent=$('a-k').value;if(!cache['v'+ds])cache['v'+ds]=await am(ds);const C=aCompute();A.C=C;if(!C)return;
+  const det=C.res.events.filter(e=>e.first!==null).length;
+  $('a-kpi').innerHTML=[[`${det} / ${C.ev.length}`,'reported failures alarmed within 24 h before or during the event'],[pct(C.far,2),`alarm rate in normal operation (stated level ${pct(C.a,1)})`],[C.res.per30.toFixed(1),'false-alarm episodes per 30 days'],[pct(C.sig,0),'of the "false" alarm windows show the leak signature (compressor loading > 90 %)']].map(([b,p])=>`<div class="kpi"><div class="big">${b}</div><p>${p}</p></div>`).join('');
+  $('a-ev').innerHTML=`<thead><tr><th>Reported failure</th><th>Start</th><th>End</th><th>First alarm</th><th class="n">Lead time</th><th class="n">Alarmed during event</th></tr></thead><tbody>${C.res.events.map(e=>`<tr><td>${esc(e.label)}</td><td>${fmtD(e.s)}</td><td>${fmtD(e.e)}</td><td>${e.first===null?'<span class="bad">missed</span>':fmtD(e.first)}</td><td class="n">${e.lead===null?'–':(e.lead>=0?'+':'')+e.lead.toFixed(1)+' h'}</td><td class="n">${e.frac===null?'–':pct(e.frac,0)}</td></tr>`).join('')}</tbody>`;
+  const ud=SUM?.metro?.[ds]?.unreported_signature_days||{};const days=Object.keys(ud);$('a-warn').textContent=days.length?`Unreported days with the leak signature for most of the day: ${days.join(', ')}. Normal operation excludes 7 days before to 2 days after each report. Lead time is positive when the first alarm precedes the reported start.`:'Normal operation excludes 7 days before to 2 days after each report. Lead time is positive when the first alarm precedes the reported start.';
+  aDraw();dDraw();}
+['a-ds','a-det','a-mode','a-a'].forEach(id=>$(id).onchange=aAll);$('a-k').oninput=aAll;
+
+/* ================= forecast ================= */
+const WEEK=1008,DELAY=3,PAR={aci:['Step size γ',[0.001,0.002,0.005,0.01,0.02],0.005],qt:['Learning rate',[0.003,0.01,0.03,0.1],0.01],roll:['Window (weeks)',[1,2,4,8],1],static:null};
+async function fm(ds){return load('f'+ds,async()=>{const c=csv(await getText(`data/forecast_${ds}.csv`,$('f-status')));return{t:Float64Array.from(c.t,tparse),y:num(c.y),f:num(c.f)};});}
+class SW{constructor(){this.a=[];}ix(v){let l=0,h=this.a.length;while(l<h){const m=(l+h)>>1;if(this.a[m]<v)l=m+1;else h=m;}return l;}add(v){this.a.splice(this.ix(v),0,v);}del(v){const i=this.ix(v);if(this.a[i]===v)this.a.splice(i,1);}}
+function online(F,warm,meth,a,par){const T=F.y.length,sc=Array.from(F.y,(v,i)=>Math.abs(v-F.f[i])),hist=warm.concat(sc),n0=warm.length,q=new Float64Array(T);
+  if(meth==='static'){const s=warm.slice().sort((x,y)=>x-y);q.fill(cqSorted(s,a));return q;}
+  if(meth==='qt'){let q0=cqSorted(warm.slice().sort((x,y)=>x-y),a);if(!Number.isFinite(q0))q0=Math.max(...warm);let qt=q0;const err=new Uint8Array(T);
+    for(let t=0;t<T;t++){q[t]=qt;err[t]=sc[t]>qt?1:0;const s=t-DELAY;if(s>=0){const end=n0+s+1;let mx=-Infinity;for(let j=Math.max(0,end-WEEK);j<end;j++)if(hist[j]>mx)mx=hist[j];qt+=par*mx*(err[s]-a);}}return q;}
+  const W=meth==='roll'?par*WEEK:WEEK,sw=new SW();let st=0,en=0,al=a;const err=new Uint8Array(T);
+  for(let t=0;t<T;t++){const end=Math.max(n0+t-DELAY,0),start=Math.max(0,end-W);while(en<end){sw.add(hist[en]);en++;}while(st<start){sw.del(hist[st]);st++;}
+    if(meth==='roll')q[t]=cqSorted(sw.a,a);
+    else{q[t]=al<=0?Infinity:al>=1?-Infinity:cqSorted(sw.a,al);err[t]=sc[t]<=q[t]?0:1;const s=t-DELAY;if(s>=0)al+=par*(a-err[s]);}}
+  return q;}
+const Fs={};
+function fParam(){const m=$('f-m').value,P=PAR[m];$('f-pl').style.display=P?'':'none';if(P){$('f-pl').firstChild.textContent=P[0];$('f-p').innerHTML=P[1].map(v=>`<option ${v===P[2]?'selected':''}>${v}</option>`).join('');}}
+async function fAll(){const ds=$('f-ds').value;const F=await fm(ds);const warm=SUM.metro[ds].warm_scores;const m=$('f-m').value,a=+$('f-a').value,par=PAR[m]?+$('f-p').value:0;
+  const key=[ds,m,a,par].join();if(!Fs[key])Fs[key]=online(F,warm,m,a,par);const sk=[ds,'static',a,0].join();if(!Fs[sk])Fs[sk]=online(F,warm,'static',a,0);
+  const q=Fs[key],qs=Fs[sk],T=F.y.length;let hit=0,ws=0,wn=0,hs=0;const wk=new Map(),mon=Date.UTC(1970,0,5);
+  for(let t=0;t<T;t++){const e=Math.abs(F.y[t]-F.f[t]);const h=e<=q[t]?1:0;hit+=h;if(Number.isFinite(q[t])&&q[t]>=0){ws+=2*q[t];wn++;}if(e<=qs[t])hs++;const k=Math.floor((F.t[t]-mon)/(7*DAY));const o=wk.get(k)||[0,0];o[0]+=h;o[1]++;wk.set(k,o);}
+  const weeks=[...wk.entries()].filter(([,v])=>v[1]>=144).map(([k,v])=>({t:mon+k*7*DAY,c:v[0]/v[1]})).sort((x,y)=>x.t-y.t);const cs=weeks.map(w=>w.c);
+  $('f-kpi').innerHTML=[[pct(hit/T),`coverage over ${T.toLocaleString('en')} steps (target ${pct(1-a,0)})`],[`${pct(Math.min(...cs),0)} – ${pct(Math.max(...cs),0)}`,'worst and best week'],[`${(ws/wn).toFixed(2)} °C`,'mean interval width'],[`${pct(hs/T)} · ${(2*qs[0]).toFixed(2)} °C`,'static split CP: coverage and width']].map(([b,p])=>`<div class="kpi"><div class="big">${b}</div><p>${p}</p></div>`).join('');
+  $('f-w').max=String(Math.max(0,Math.floor((F.t[T-1]-F.t[0])/(7*DAY))));Fs.cur={F,q,weeks,a};fwDraw();fDraw();}
+const fDraw=chart($('f-fig'),()=>{const C=Fs.cur;if(!C)return null;const{F,q}=C;const w=+$('f-w').value,t0=F.t[0]+w*7*DAY,t1=t0+7*DAY;$('f-wv').textContent=`${fmtD(t0).slice(0,10)}`;
+  const ix=[];for(let i=0;i<F.t.length;i++)if(F.t[i]>=t0&&F.t[i]<t1)ix.push(i);if(!ix.length)return null;const x=ix.map(i=>F.t[i]);
+  const lo=ix.map(i=>F.f[i]-q[i]),hi=ix.map(i=>F.f[i]+q[i]),ys=ix.map(i=>F.y[i]);const fin=[...lo,...hi,...ys].filter(Number.isFinite);
+  const ms=ix.filter(i=>Math.abs(F.y[i]-F.f[i])>q[i]);const ev=evs($('f-ds').value);
+  return{x0:t0,x1:t1,y0:Math.floor(Math.min(...fin)-1),y1:Math.ceil(Math.max(...fin)+1),xtime:true,ylab:'oil temperature, °C',layers:[...ev.map(e=>({t:'vband',x0:e.s,x1:e.e,label:e.label})),{t:'area',x,lo,hi,gap:31*60000},{t:'line',x,y:ix.map(i=>F.f[i]),c:'var(--blue)',w:1.4,gap:31*60000},{t:'line',x,y:ys,c:'var(--ink)',w:1.2,gap:31*60000},{t:'pts',x:ms.map(i=>F.t[i]),y:ms.map(i=>F.y[i]),c:'var(--red)',r:2.6}]};});
+const fwDraw=chart($('f-wk'),()=>{const C=Fs.cur;if(!C)return null;const{weeks,a}=C;return{x0:weeks[0].t-3.5*DAY,x1:weeks[weeks.length-1].t+3.5*DAY,y0:Math.min(.6,...weeks.map(w=>w.c-.05)),y1:1,xtime:true,yfmt:v=>Math.round(100*v)+'%',layers:[{t:'bars',x:weeks.map(w=>w.t),y:weeks.map(w=>w.c),cf:v=>Math.abs(v-(1-a))<=.05?'var(--blue)':'var(--red)'},{t:'hline',y:1-a,c:'var(--ink)'}]};});
+$('f-ds').onchange=fAll;$('f-m').onchange=()=>{fParam();fAll();};$('f-a').onchange=fAll;$('f-p').onchange=fAll;$('f-w').oninput=fDraw;
+
+/* ================= upload ================= */
+const SIG=['TP2','TP3','H1','DV_pressure','Reservoirs','Oil_temperature','Motor_current','COMP','DV_eletric','Towers','MPG','LPS','Pressure_switch','Oil_level','Caudal_impulses'];
+function features(text){const L=text.trim().split(/\r?\n/),h=L[0].split(',').map(s=>s.trim().replace(/^"|"$/g,''));const ti=h.indexOf('timestamp');const ci=SIG.map(s=>h.indexOf(s));
+  const miss=['timestamp',...SIG].filter((s,i)=>(i?ci[i-1]:ti)<0);if(miss.length)throw new Error('missing columns: '+miss.join(', '));
+  const rows=[];for(let i=1;i<L.length;i++){const v=L[i].split(',');const t=tparse(v[ti]);if(Number.isNaN(t))continue;rows.push([t,...ci.map(j=>parseFloat(v[j]))]);}
+  rows.sort((a,b)=>a[0]-b[0]);if(rows.length<2)throw new Error('not enough rows');const dts=[];for(let i=1;i<rows.length;i++)dts.push(rows[i][0]-rows[i-1][0]);dts.sort((a,b)=>a-b);
+  const per=dts.length%2?dts[dts.length>>1]:(dts[dts.length/2-1]+dts[dts.length/2])/2;const expct=600000/per;const B=new Map();let prevC=null;
+  const I=Object.fromEntries(SIG.map((s,i)=>[s,i+1]));
+  for(const r of rows){const k=Math.floor(r[0]/600000)*600000;let b=B.get(k);if(!b){b={n:0,cnt:0,load:0,st:0,sums:{},tp3:[],mcmax:-Infinity,tp3min:Infinity,oil:[]};B.set(k,b);}
+    const comp=Math.round(r[I.COMP]);b.cnt++;b.load+=1-comp;if(prevC===1&&comp===0)b.st++;prevC=comp;
+    for(const s of SIG){const v=r[I[s]];if(Number.isFinite(v)){b.sums[s]=(b.sums[s]||[0,0]);b.sums[s][0]+=v;b.sums[s][1]++;}}
+    const tp3=r[I.TP3];if(Number.isFinite(tp3)){b.tp3.push(tp3);b.tp3min=Math.min(b.tp3min,tp3);}const mc=r[I.Motor_current];if(Number.isFinite(mc))b.mcmax=Math.max(b.mcmax,mc);const oil=r[I.Oil_temperature];if(Number.isFinite(oil))b.oil.push(oil);}
+  const sd=a=>{if(a.length<2)return 0;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1));};
+  const mean=(b,s)=>b.sums[s]?b.sums[s][0]/b.sums[s][1]:0;const out=[];
+  for(const[k,b]of[...B.entries()].sort((x,y)=>x[0]-y[0])){if(b.tp3.length<.5*expct)continue;
+    const f={duty:b.load/b.cnt,load_starts:b.st,TP3_mean:mean(b,'TP3'),TP3_min:b.tp3min,TP3_std:sd(b.tp3),Reservoirs_mean:mean(b,'Reservoirs'),TP2_mean:mean(b,'TP2'),H1_mean:mean(b,'H1'),DV_pressure_mean:mean(b,'DV_pressure'),Motor_current_mean:mean(b,'Motor_current'),Motor_current_max:Number.isFinite(b.mcmax)?b.mcmax:0,Oil_temperature_mean:mean(b,'Oil_temperature'),Oil_temperature_std:sd(b.oil)};
+    for(const s of['DV_eletric','Towers','MPG','LPS','Pressure_switch','Oil_level','Caudal_impulses'])f[s+'_mean']=mean(b,s);out.push({t:k,f});}
+  return{wins:out,rows:rows.length,period:per/1000};}
+function score(F,Mh){const z=Mh.features.map((n,j)=>(F[n]-Mh.mean[j])/Mh.scale[j]);const c=z.map((zi,i)=>zi*Mh.precision[i].reduce((s,p,j)=>s+p*z[j],0));return{s:c.reduce((a,b)=>a+b,0),c};}
+function pval(cal,s){let l=0,h=cal.length;while(l<h){const m=(l+h)>>1;if(cal[m]<s)l=m+1;else h=m;}return(1+cal.length-l)/(cal.length+1);}
+let U=null;
+const uDraw=chart($('u-fig'),()=>{if(!U)return null;const t=U.w.map(w=>w.t);if(t.length<2)return null;const ev=evs('metropt3');
+  return{x0:t[0],x1:t[t.length-1],y0:1e-4,y1:1,ylog:true,xtime:true,ylab:'combined p-value',layers:[...ev.map(e=>({t:'vband',x0:e.s,x1:e.e,label:e.label})),{t:'line',x:t,y:Array.from(U.g,v=>Math.max(v,1e-4)),c:'var(--blue)',w:1.4,gap:31*60000},{t:'hline',y:U.a,c:'var(--red)'},{t:'pts',x:t.filter((_,i)=>U.al[i]),y:Array.from(U.g).filter((_,i)=>U.al[i]).map(v=>Math.max(v,1e-4)),c:'var(--red)',r:2.4}]};});
+function uRun(text,name){try{const F=features(text);const Mh=SUM.metro[$('u-ref').value].mahalanobis;const a=+$('u-a').value;const sc=F.wins.map(w=>score(w.f,Mh));
+  const p=Float64Array.from(sc,s=>pval(Mh.cal_scores,s.s)),g=agg(p,6),al=Array.from(g,v=>v<=a);U={w:F.wins,g,al,a,text,name};
+  const eps=[];F.wins.forEach((w,i)=>{if(al[i]){if(eps.length&&w.t-eps[eps.length-1][1]<=2*HOUR)eps[eps.length-1][1]=w.t;else eps.push([w.t,w.t]);}});
+  const ct=Mh.features.map((n,j)=>({n,v:sc.reduce((s,x,i)=>s+(al[i]?x.c[j]:0),0)/Math.max(1,al.filter(Boolean).length)})).sort((x,y)=>y.v-x.v).slice(0,5);
+  $('u-status').textContent=`${name}: ${F.rows.toLocaleString('en')} rows every ${F.period} s, ${F.wins.length} complete 10-minute windows.`;
+  $('u-out').innerHTML=`<div class="kpis"><div class="kpi"><div class="big">${eps.length}</div><p>alarm episodes at α = ${a} (1 h combination)</p></div><div class="kpi"><div class="big">${al.filter(Boolean).length}</div><p>alarm windows of ${F.wins.length}</p></div></div>`+
+   (eps.length?`<p><b>Episodes:</b> ${eps.map(([x,y])=>esc(fmtD(x))+' → '+esc(fmtD(y).slice(0,10)===fmtD(x).slice(0,10)?fmtD(y).slice(11):fmtD(y))).join('; ')}</p><p class="note">Largest contributions to the Mahalanobis score on alarm windows: ${ct.map(c=>`${esc(c.n)} (${c.v.toFixed(0)})`).join(', ')}.</p>`:`<p>No alarm: the recording is consistent with the healthy calibration month at level ${a}.</p>`);uDraw();}
+  catch(e){$('u-status').textContent='Could not score this file: '+e.message;}}
+$('u-file').onchange=async e=>{const f=e.target.files[0];if(f)uRun(await f.text(),f.name);};
+$('u-sample').onclick=async()=>{uRun(await getText('data/sample_metropt3_air_leak_2020-04-16.csv',$('u-status')),'MetroPT-3 excerpt, 16–19 April 2020');};
+['u-ref','u-a'].forEach(id=>$(id).onchange=()=>{if(U)uRun(U.text,U.name);});
+
+/* ================= boot ================= */
+async function boot(){try{SUM=JSON.parse(await getText('data/summary.json'));}catch(e){$('kpis').innerHTML=`<p class="bad">Could not load results: ${esc(e.message)}</p>`;return;}
+  const subs=Object.keys(SUM.cmapss);$('r-sub').innerHTML=subs.map(s=>`<option>${s}</option>`).join('');
+  const h=SUM.headline.FD001||SUM.headline[subs[0]],m3=SUM.metro.metropt3,fa=m3.forecast.methods;const aciK=Object.keys(fa).find(k=>k.startsWith('ACI')),stK=Object.keys(fa).find(k=>k.startsWith('Static'));
+  const e=h?.e3_two_sided||{'Unit-level normalized CP':{cov:NaN},'Deep ensemble (Gaussian)':{cov:NaN}};$('kpis').innerHTML=[
+    [pct(e['Unit-level normalized CP'].cov),`of a new engine's life covered by unit-level conformal bands at a 90 % target (FD001, 200 re-splits); Gaussian ensemble: ${pct(e['Deep ensemble (Gaussian)'].cov)}`],
+    [`${pct(fa[aciK].weekly_coverage_min,0)}–${pct(fa[aciK].weekly_coverage_max,0)}`,`weekly coverage of ACI oil-temperature intervals at 90 %, ${fa[aciK].mean_width.toFixed(1)} °C wide; static calibration: ${pct(fa[stK].coverage)} with ${fa[stK].mean_width.toFixed(1)} °C`],
+    [`${m3.alarm_headline.mahalanobis.n_detected_24h} / ${m3.alarm_headline.mahalanobis.n_events}`,`reported air leaks on the metro compressor alarmed within 24 h, at a stated 1 % false-alarm level; observed ${pct(m3.alarm_headline.mahalanobis.far_normal_without_signature,2)} on windows without the leak signature (${pct(m3.alarm_headline.mahalanobis.far_normal,2)} counting them)`]].map(([b,p])=>`<div class="kpi"><div class="big">${b}</div><p>${p}</p></div>`).join('');
+  fParam();await rSub();aAll();fAll();}
+boot();
+}
+</script>
+</body>
+</html>
