@@ -35,7 +35,7 @@ coverage for intervals and α = 1 % for alarms.
 
 The library ships 27 tests, including a finite-sample validity test for each guarantee. No public, real dataset of
 railway point machines or track circuits could be obtained (see [`DATA.md`](DATA.md)). The methods are built for that
-setting (fleets of assets, delayed labels, alarm budgets) and transfer unchanged.
+setting (fleets of assets, delayed labels, alarm budgets) and transfer unchanged
 
 ## How it works
 
