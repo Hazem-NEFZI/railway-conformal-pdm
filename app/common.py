@@ -87,9 +87,9 @@ def shade_events(fig, events, t0=None, t1=None, row=None, col=None, label=True):
         if t0 is not None and (ev.end < t0 or ev.start > t1):
             continue
         kw = dict(row=row, col=col) if row is not None else {}
-        fig.add_vrect(x0=ev.start, x1=ev.end, fillcolor=COLORS["failure"], line_width=0, layer="below",
-                      annotation_text=ev.label if label else None, annotation_position="top left",
-                      annotation_font_size=10, **kw)
+        if label:  # annotation settings without a text make plotly draw its placeholder "new text"
+            kw.update(annotation_text=ev.label, annotation_position="top left", annotation_font_size=10)
+        fig.add_vrect(x0=ev.start, x1=ev.end, fillcolor=COLORS["failure"], line_width=0, layer="below", **kw)
 
 
 def fmt_pct(x: float | None, digits: int = 1) -> str:
